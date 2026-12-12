@@ -1,0 +1,897 @@
+#pragma once
+
+#include <string.h>
+#include <stdlib.h>
+
+//combines two strings or more into a single string
+
+char* сomb_strings(const char* strings[], const unsigned long count)
+{
+        unsigned long main_size = 2;
+
+        char* main_string = malloc(main_size);
+
+        if (main_string == NULL)
+        {
+                free(main_string);
+                return NULL;
+        }
+
+        unsigned long main_id = 0, strings_id = 0, char_id = 0;
+
+        do {
+                if (strings[strings_id][char_id] == '\0')
+                {
+                        strings_id++;
+
+                        if (strings_id == count) break;
+
+                        char_id = 0;
+                }
+
+                main_string[main_id] = strings[strings_id][char_id];
+
+                main_id++;
+
+                if (main_id == main_size)
+                {
+                        main_size *= 2;
+
+                        char* tmp_string = realloc(main_string, main_size);
+
+                        if (tmp_string == NULL)
+                        {
+                                free(tmp_string);
+                                return NULL;
+                        }
+
+                        main_string = tmp_string;
+                }
+
+                char_id++;
+        }
+        while (1);
+
+        main_string[main_id] = '\0';
+
+        return main_string;
+}
+
+// cutsstring from start to end. uses id for every character.
+
+char* string_from(const char* input, const unsigned long start, const unsigned long end)
+{
+        unsigned long main_size = 2;
+
+        char* main_string = malloc(main_size);
+
+        if (main_string == NULL)
+        {
+                free(main_string);
+                return NULL;
+        }
+
+        unsigned long input_id = start;
+
+        do {
+                if (input_id == end) break;
+
+                main_string[input_id - start] = input[input_id];
+
+                input_id++;
+
+                if (input_id - start == main_size)
+                {
+                        main_size *= 2;
+
+                        char* temp_string = realloc(main_string, main_size);
+
+                        if (temp_string == NULL)
+                        {
+                                free(temp_string);
+                                return NULL;
+                        }
+
+                        main_string = temp_string;
+                }
+        }
+        while (1);
+
+        main_string[input_id - start] = '\0';
+
+        return main_string;
+}
+
+// same thing but with lines
+
+char* string_lines(const char* input, const unsigned long start, const unsigned long end)
+{
+        unsigned long main_size = 2;
+
+        char* main_string = malloc(main_size);
+
+        if (main_string == NULL)
+        {
+                free(main_string);
+                return NULL;
+        }
+
+        unsigned long input_id = start, lines = 0;
+
+        do {
+                if (input[input_id] == '\0')
+                        break;
+                else if (input[input_id] == '\n')
+                {
+                        lines++;
+                        if (lines == end) break;
+                }
+
+                main_string[input_id - start] = input[input_id];
+
+                input_id++;
+
+                if (input_id == main_size)
+                {
+                        main_size *= 2;
+
+                        char* tmp_string = realloc(main_string, main_size);
+
+                        if (tmp_string == NULL)
+                        {
+                                free(tmp_string);
+                                return NULL;
+                        }
+
+                        main_string = tmp_string;
+                }
+        }
+        while (1);
+
+        main_string[input_id - start] = '\0';
+
+        return main_string;
+}
+
+/*
+ * cuts string by keyword
+ *
+ * it basically checks substrings if all the characters in it match the keyword
+ *
+ * if they're same we just skip a part when the keyword starts and ends
+ *
+ * if not we assign all the previous characters to the main_string
+ *
+ * if size of the substring is less than keyword or the string is over than we have to quit the loop
+ */
+
+char* cut_string(const char* content, const char* keyword)
+{
+        unsigned long main_size = 2;
+
+        char* main_string = malloc(main_size);
+
+        if (main_string == NULL)
+        {
+                free(main_string);
+                return NULL;
+        }
+
+        unsigned long main_id = 0, content_id = 0;
+
+        do {
+                if (content[content_id] == '\0') break;
+
+                unsigned long keyword_id = 0;
+
+                do {
+                        if (keyword[keyword_id] == '\0')
+                        {
+                                if (content[content_id + keyword_id] == '\0') goto cut_end;
+
+                                main_string[main_id] = content[content_id + keyword_id];
+
+                                main_id++;
+
+                                if (main_id == main_size)
+                                {
+                                        main_size *= 2;
+
+                                        char* tmp_string = realloc(main_string, main_size);
+
+                                        if (tmp_string == NULL)
+                                        {
+                                                free(tmp_string);
+                                                return NULL;
+                                        }
+
+                                        main_string = tmp_string;
+                                }
+
+                                break;
+                        }
+
+                        if (keyword[keyword_id] == content[content_id + keyword_id])
+                                keyword_id++;
+                        else
+                        {
+                                unsigned long end = content_id + keyword_id;
+
+                                do {
+                                        if (content_id == end) break;
+
+                                        main_string[main_id] = content[content_id];
+
+                                        content_id++;
+                                        main_id++;
+
+                                        if (main_id == main_size)
+                                        {
+                                                main_size *= 2;
+
+                                                char* tmp_string = realloc(main_string, main_size);
+
+                                                if (tmp_string == NULL)
+                                                {
+                                                        free(tmp_string);
+                                                        return NULL;
+                                                }
+
+                                                main_string = tmp_string;
+                                        }
+                                }
+                                while (1);
+
+                                main_string[main_id] = content[content_id];
+
+                                main_id++;
+
+                                if (main_id == main_size)
+                                {
+                                        main_size *= 2;
+
+                                        char* tmp_string = realloc(main_string, main_size);
+
+                                        if (tmp_string == NULL)
+                                        {
+                                                free(tmp_string);
+                                                return NULL;
+                                        }
+
+                                        main_string = tmp_string;
+                                }
+
+                                keyword_id = 0;
+
+                                break;
+                        }
+                }
+                while (1);
+
+                content_id += keyword_id + 1;
+        }
+        while (1);
+
+cut_end:
+
+        main_string[main_id] = '\0';
+
+        return main_string;
+}
+
+/*
+ * string_only finds all characters in a string that match characters in keyword and combines it to a single string
+ *
+ * we're only checking if the characters match and reset keyword_id if we have read the whole keyword
+ */
+
+char* string_only(const char* content, const char* keyword)
+{
+        unsigned long main_size = 2;
+
+        char* main_string = malloc(main_size);
+
+        if (main_string == NULL)
+        {
+                free(main_string);
+                return NULL;
+        }
+
+        unsigned long main_id = 0, content_id = 0, keyword_id = 0;
+
+        do {
+                if (keyword[keyword_id] == '\0') keyword_id = 0;
+
+                if (content[content_id] == '\0') break;
+
+                if (content[content_id] == keyword[keyword_id])
+                {
+                        main_string[main_id] = keyword[keyword_id];
+
+                        main_id++;
+
+                        if (main_id == main_size)
+                        {
+                                main_size *= 2;
+
+                                char* tmp_string = realloc(main_string, main_size);
+
+                                if (tmp_string == NULL)
+                                {
+                                        free(tmp_string);
+                                        return NULL;
+                                }
+
+                                main_string = tmp_string;
+                        }
+
+                        keyword_id++;
+                }
+
+                content_id++;
+        }
+        while (1);
+
+        main_string[main_id] = '\0';
+
+        return main_string;
+}
+
+/*
+ * reverse the string
+ *
+ * it uses additional pointers as start and end of array and XOR instead of additional variable (this is just works by it's logic)
+ *
+ * so we swap each start and end with XOR until there's no space between them two or the start is bigger
+ *
+ * you can see the full explanation here -> https://stackoverflow.com/a/784538
+ *
+ * this works only with dynamic pointers and changes the original string
+ */
+
+char* reverse_string(char* string, const unsigned long len)
+{
+        char* start = string;
+
+        char* end = (string + len) - 1;
+
+        do {
+                if (start >= end) break;
+
+                *start ^= *end;
+                *end ^= *start;
+                *start ^= *end;
+
+                start++;
+
+                end--;
+        }
+        while (1);
+
+        return string;
+}
+
+// this is the same function as previous but it copies string instead of changing it directly
+// and because of that it can be used for a static strings
+
+char* reverse_string_copy(char* string, const unsigned long len)
+{
+        char* copy = malloc(len + 1);
+
+        memcpy(copy, string, len);
+
+        char* start = copy;
+
+        char* end = (copy + len) - 1;
+
+        do {
+                if (start >= end) break;
+
+                *start ^= *end;
+                *end ^= *start;
+                *start ^= *end;
+
+                start++;
+
+                end--;
+        }
+        while (1);
+
+        copy[len] = '\0';
+
+        return copy;
+}
+
+/*
+ * counts the number of tens of unsigned integer
+ *
+ * 1e1 = 10
+ * 1e2 = 100 etc
+ */
+
+unsigned char unum_tens(unsigned long num)
+{
+        unsigned char tens = 0;
+
+        if (num < 10)
+                tens = 1;
+        else if (num < 1e2)
+                tens = 2;
+        else if (num < 1e3)
+                tens = 3;
+        else if (num < 1e4)
+                tens = 4;
+        else if (num < 1e5)
+                tens = 5;
+        else if (num < 1e6)
+                tens = 6;
+        else if (num < 1e7)
+                tens = 7;
+        else if (num < 1e8)
+                tens = 8;
+        else if (num < 1e9)
+                tens = 9;
+        else if (num < 1e10)
+                tens = 10;
+        else if (num < 1e11)
+                tens = 11;
+        else if (num < 1e12)
+                tens = 12;
+        else if (num < 1e13)
+                tens = 13;
+        else if (num < 1e14)
+                tens = 14;
+        else if (num < 1e15)
+                tens = 15;
+        else if (num < 1e16)
+                tens = 16;
+        else if (num < 1e17)
+                tens = 17;
+        else if (num < 1e18)
+                tens = 18;
+        else if (num < 1e19)
+                tens = 19;
+        else
+                tens = 20;
+
+        return tens;
+}
+
+//same for signed
+
+unsigned char snum_tens(long num)
+{
+        unsigned char tens = 0;
+
+        if (num < 10)
+                tens = 1;
+        else if (num < 1e2)
+                tens = 2;
+        else if (num < 1e3)
+                tens = 3;
+        else if (num < 1e4)
+                tens = 4;
+        else if (num < 1e5)
+                tens = 5;
+        else if (num < 1e6)
+                tens = 6;
+        else if (num < 1e7)
+                tens = 7;
+        else if (num < 1e8)
+                tens = 8;
+        else if (num < 1e9)
+                tens = 9;
+        else if (num < 1e10)
+                tens = 10;
+        else if (num < 1e11)
+                tens = 11;
+        else if (num < 1e12)
+                tens = 12;
+        else if (num < 1e13)
+                tens = 13;
+        else if (num < 1e14)
+                tens = 14;
+        else if (num < 1e15)
+                tens = 15;
+        else if (num < 1e16)
+                tens = 16;
+        else if (num < 1e17)
+                tens = 17;
+        else if (num < 1e18)
+                tens = 18;
+        else if (num < 1e19)
+                tens = 19;
+        else
+                tens = 20;
+
+        return tens;
+}
+
+/*
+ * converts unsigned integer into a string
+ *
+ * it uses previous function to recognize how long string should be
+ *
+ * mods by 10 and adds '0' to get the 'last digit' of integer until the ingeger is 0
+ */
+
+char* unum_to_string(unsigned long num, unsigned char tens)
+{
+        unsigned long size = tens + 1;
+
+        char* string = malloc(size);
+
+        if (string == NULL)
+        {
+                free(string);
+                return NULL;
+        }
+
+        do {
+                if (tens == 0)
+                {
+                        string[tens] = num;
+                        break;
+                }
+
+                string[tens] = num % 10 + '0';
+
+                num /= 10;
+
+                tens--;
+        }
+        while (1);
+
+        string[size] = '\0';
+
+        return string;
+}
+
+//same for signed number but we convert negative integer to positive and add '-' at the start of the string
+
+char* snum_to_string(long num, unsigned char tens)
+{
+        num = -num;
+
+        unsigned long size = tens + 1;
+
+        char* string = malloc(size);
+
+        if (string == NULL)
+        {
+                free(string);
+                return NULL;
+        }
+
+        string[0] = '-';
+
+        do {
+                if (tens == 1)
+                {
+                        string[tens] = num;
+                        break;
+                }
+
+                string[tens] = num % 10 + '0';
+
+                num /= 10;
+
+                tens--;
+        }
+        while (1);
+
+        string[size] = '\0';
+
+        return string;
+}
+
+/*
+ * this function converts string into unsigned integer
+ *
+ * it just substracts '0' from each character of the string and multiplies the integer by 10
+ *
+ * works only with size
+ */
+
+unsigned long string_to_unum(const char* string, const char digit_count)
+{
+        unsigned long num = 0;
+
+        char string_id = 0;
+
+        do {
+                num += string[string_id] - '0';
+
+                string_id++;
+
+                if (string_id == digit_count) break;
+
+                num *= 10;
+        }
+        while (1);
+
+        return num;
+}
+
+//same thing but for signed value
+
+long string_to_snum(const char* string, const char count)
+{
+        long num = 0;
+
+        char string_id = 1;
+
+        do {
+                num -= string[string_id] - '0';
+
+                string_id++;
+
+                if (string_id == count) break;
+
+                num *= 10;
+        }
+        while (1);
+
+        return num;
+}
+
+//same thing but it uses '\0' instead of size
+
+unsigned long string_to_unum_null(const char* string)
+{
+        unsigned long num = 0;
+
+        char string_id = 0;
+
+        do {
+                num += string[string_id] - '0';
+
+                string_id++;
+
+                if (string[string_id] == '\0') break;
+
+                num *= 10;
+        }
+        while (1);
+
+        return num;
+}
+
+//same as previous but for signed
+
+long string_to_snum_null(const char* string)
+{
+        long num = 0;
+
+        char string_id = 1;
+
+        do {
+                num -= string[string_id] - '0';
+
+                string_id++;
+
+                if (string[string_id] == '\0') break;
+
+                num *= 10;
+        }
+        while (1);
+
+        return num;
+}
+
+/*
+ * functions to recognize if string contains integer or ascii
+ *
+ * they simply use loop and return the position of seeking
+ */
+
+unsigned long contains_integer(const char* string, unsigned long len)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string_id == len) return string_id;
+
+                if (string[string_id] >= '0' && string[string_id] <= '9') return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+unsigned long contains_ascii(const char* string, unsigned long len)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string_id == len) return string_id;
+
+                if ((string[string_id] >= 'A' && string[string_id] <= 'B') || (string[string_id] >= 'a' && string[string_id] <= 'z')) return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+//same for '\0'
+
+unsigned long contains_integer_null(const char* string)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string[string_id] == '\0') return string_id;
+
+                if (string[string_id] >= '0' && string[string_id] <= '9') return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+unsigned long contains_ascii_null(const char* string)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string[string_id] == '\0') return string_id;
+
+                if ((string[string_id] >= 'A' && string[string_id] <= 'B') || (string[string_id] >= 'a' && string[string_id] <= 'z')) return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+/*
+ * functions to recognize if string is an integer or ascii
+ *
+ * returns the position of seeking, not boolean value
+ */
+
+unsigned long string_integer(const char* string, unsigned long len)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string_id == len) return string_id;
+
+                if (string[string_id] < '0' || string[string_id] > '9') return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+unsigned long string_ascii(const char* string, unsigned long len)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string_id == len) return string_id;
+
+                if (string[string_id] < 'A' || (string[string_id] > 'Z' && string[string_id] < 'a') || string[string_id] > 'z') return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+//same for '\0'
+
+unsigned long string_integer_null(const char* string)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string[string_id] == '\0') return string_id;
+
+                if (string[string_id] < '0' || string[string_id] > '9') return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+unsigned long string_ascii_null(const char* string)
+{
+        unsigned long string_id = 0;
+
+        do {
+                if (string[string_id] == '\0') return string_id;
+
+                if (string[string_id] < 'A' || (string[string_id] > 'Z' && string[string_id] < 'a') || string[string_id] > 'z') return string_id;
+
+                string_id++;
+        }
+        while (1);
+}
+
+/*
+ * function to convert string into a float number
+ *
+ * it does almost same thing as I did in string_to_unum and string_to_snum but it looks for '.'
+ * and divides number by the additional integer 'dot_num' that basically shows how long the string after '.'
+ */
+
+double string_to_float(const char* string, unsigned long count)
+{
+        double float_num = 0;
+
+        unsigned long string_id = 0;
+
+        if (string[string_id] == '-') string_id++;
+
+        do {
+                float_num += string[string_id] - '0';
+
+                string_id++;
+
+                if (string[string_id] == '.')
+                {
+                        string_id++;
+
+                        unsigned long dot_num = 10;
+
+                        do {
+                                float_num += (double)(string[string_id] - '0') / dot_num;
+
+                                string_id++;
+
+                                if (string_id == count)
+                                {
+                                        if (string[0] == '-') return -float_num;
+                                        return float_num;
+                                }
+
+                                dot_num *= 10;
+                        }
+                        while (1);
+                }
+
+                float_num *= 10;
+        }
+        while (1);
+}
+
+//same but for '\0'
+
+double string_to_float_null(const char* string)
+{
+        double float_num = 0;
+
+        unsigned long string_id = 0;
+
+        if (string[string_id] == '-') string_id++;
+
+        do {
+                float_num += string[string_id] - '0';
+
+                string_id++;
+
+                if (string[string_id] == '.')
+                {
+                        string_id++;
+
+                        unsigned long dot_num = 10;
+
+                        do {
+                                float_num += (double)(string[string_id] - '0') / dot_num;
+
+                                string_id++;
+
+                                if (string[string_id] == '\0')
+                                {
+                                        if (string[0] == '-') return -float_num;
+                                        return float_num;
+                                }
+
+                                dot_num *= 10;
+                        }
+                        while (1);
+                }
+
+                float_num *= 10;
+        }
+        while (1);
+}

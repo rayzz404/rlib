@@ -1,0 +1,142 @@
+#pragma once
+
+#include <stdio.h>
+
+// some functions to print anything
+
+static inline void print_token(const struct Token token)
+{
+        if (token.type >= EX_MARK && token.type <= DIV)
+                printf("%c", token.type - EX_MARK + '!');
+        else if (token.type >= COLON && token.type <= AT)
+                printf("%c", token.type - COLON + ':');
+        else if (token.type >= LBRACKET_SQUARE && token.type <= WEIRD_QUOT)
+                printf("%c", token.type - LBRACKET_SQUARE + '[');
+        else if (token.type >= LBRACE && token.type <= NOT)
+                printf("%c", token.type - LBRACE + '{');
+        else
+        {
+                switch (token.type)
+                {
+                case VAR:
+                case STR_LIT:
+                        printf("%s", token.name);
+                        break;
+                case INT:
+                        printf("%lu", token.num);
+                        break;
+                case FLOAT:
+                        printf("%f", token.float_num);
+                        break;
+                case INC:
+                        printf("++");
+                        break;
+                case DEC:
+                        printf("--");
+                        break;
+                case NOT_EQ:
+                        printf("!=");
+                        break;
+                case EQ:
+                        printf("==");
+                        break;
+                case LESS_EQ:
+                        printf("<=");
+                        break;
+                case GREATER_EQ:
+                        printf(">=");
+                        break;
+                case LSHIFT:
+                        printf("<<");
+                        break;
+                case RSHIFT:
+                        printf(">>");
+                        break;
+                default:
+                        break;
+                }
+        }
+}
+
+void print_tokens(const struct Token* tokens)
+{
+        unsigned long cur_token = 0;
+
+        do {
+                if (tokens[cur_token].type == END) break;
+
+                print_token(tokens[cur_token]);
+
+                putchar('|');
+
+                cur_token++;
+        }
+        while (1);
+
+        putchar('\n');
+}
+
+void print_nodes(const struct Node* node, const unsigned long level)
+{
+        if (node == NULL) return;
+
+        unsigned long white_space = 0;
+
+        do {
+                if (white_space == level) break;
+
+                putchar(' ');
+
+                white_space++;
+        }
+        while (1);
+
+        putchar('|');
+
+        print_token(node->parent);
+
+        putchar('\n');
+
+        print_nodes(node->left, level + 1);
+        print_nodes(node->right, level + 1);
+}
+
+void print_words(const struct Word* words)
+{
+        unsigned long word_id = 0;
+
+        do {
+                if (words[word_id].string == NULL) break;
+
+                printf("%s", words[word_id].string);
+
+                putchar(' ');
+
+                printf("%lu", words[word_id].repeats);
+
+                putchar('\n');
+
+                word_id++;
+        }
+        while (1);
+}
+
+void print_chars(const struct Char* chars)
+{
+        unsigned long cur_char = 0;
+
+        do {
+                if (chars[cur_char].ch == '\0') break;
+
+                putchar(chars[cur_char].ch);
+
+                putchar(' ');
+
+                printf("%lu", chars[cur_char].repeats);
+
+                putchar('\n');
+
+                cur_char++;
+        }
+        while (1);
+}
