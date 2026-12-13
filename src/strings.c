@@ -5,7 +5,7 @@
 
 //combines two strings or more into a single string
 
-char* сomb_strings(const char* strings[], const unsigned long count)
+char* comb_strings(const char* strings[], const unsigned long count)
 {
         unsigned long main_size = 2;
 
