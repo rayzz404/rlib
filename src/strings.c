@@ -521,7 +521,7 @@ unsigned char snum_tens(long num)
 
 char* unum_to_string(unsigned long num, unsigned char tens)
 {
-        unsigned long size = tens + 1;
+        unsigned char size = tens;
 
         char* string = malloc(size);
 
@@ -532,13 +532,9 @@ char* unum_to_string(unsigned long num, unsigned char tens)
         }
 
         do {
-                if (tens == 0)
-                {
-                        string[tens] = num;
-                        break;
-                }
+                if (tens == 0) break;
 
-                string[tens] = num % 10 + '0';
+                string[tens - 1] = num % 10 + '0';
 
                 num /= 10;
 
@@ -550,12 +546,15 @@ char* unum_to_string(unsigned long num, unsigned char tens)
 }
 
 //same for signed number but we convert negative integer to positive and add '-' at the start of the string
+//
+//notice that length is tens + 1, not tens so for the loop this will be like
+//for (int i = 0; i < tens + 1; i++) ...
 
 char* snum_to_string(long num, unsigned char tens)
 {
         num = -num;
 
-        unsigned long size = tens + 2;
+        unsigned char size = tens + 1;
 
         char* string = malloc(size);
 
@@ -568,13 +567,9 @@ char* snum_to_string(long num, unsigned char tens)
         string[0] = '-';
 
         do {
-                if (tens == 0)
-                {
-                        string[tens + 1] = num;
-                        break;
-                }
+                if (tens == 0) break;
 
-                string[tens + 1] = num % 10 + '0';
+                string[tens] = num % 10 + '0';
 
                 num /= 10;
 

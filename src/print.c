@@ -53,7 +53,7 @@ static inline void print_token(const struct Token token)
                         printf(">>");
                         break;
 		case NUL:
-			print("(null)");
+			printf("(null)");
 			break;
                 default:
                         break;
