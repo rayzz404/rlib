@@ -131,7 +131,7 @@ char* string_lines(const char* input, const unsigned long start, const unsigned 
 
                 input_id++;
 
-                if (input_id == main_size)
+                if (input_id - start == main_size)
                 {
                         main_size *= 2;
 
@@ -156,13 +156,15 @@ char* string_lines(const char* input, const unsigned long start, const unsigned 
 /*
  * cuts string by keyword
  *
- * it basically checks substrings if all the characters in it match the keyword
+ * it basically checks the words in string if all the characters in it match the keyword
  *
  * if they're same we just skip a part when the keyword starts and ends
  *
  * if not we assign all the previous characters to the main_string
  *
- * if size of the substring is less than keyword or the string is over than we have to quit the loop
+ * if size of the word is less than keyword or the string is over than we have to quit the loop
+ *
+ * the result will be like cut_string("abc bc", "bc") -> "abc "
  */
 
 char* cut_string(const char* content, const char* keyword)
@@ -461,9 +463,11 @@ unsigned char unum_tens(unsigned long num)
 
 unsigned char snum_tens(long num)
 {
+	num = -num;
+
         unsigned char tens = 0;
 
-        if (num < 10)
+	if (num < 10)
                 tens = 1;
         else if (num < 1e2)
                 tens = 2;
@@ -542,8 +546,6 @@ char* unum_to_string(unsigned long num, unsigned char tens)
         }
         while (1);
 
-        string[size] = '\0';
-
         return string;
 }
 
@@ -553,7 +555,7 @@ char* snum_to_string(long num, unsigned char tens)
 {
         num = -num;
 
-        unsigned long size = tens + 1;
+        unsigned long size = tens + 2;
 
         char* string = malloc(size);
 
@@ -566,21 +568,19 @@ char* snum_to_string(long num, unsigned char tens)
         string[0] = '-';
 
         do {
-                if (tens == 1)
+                if (tens == 0)
                 {
-                        string[tens] = num;
+                        string[tens + 1] = num;
                         break;
                 }
 
-                string[tens] = num % 10 + '0';
+                string[tens + 1] = num % 10 + '0';
 
                 num /= 10;
 
                 tens--;
         }
         while (1);
-
-        string[size] = '\0';
 
         return string;
 }
@@ -706,7 +706,7 @@ unsigned long contains_ascii(const char* string, unsigned long len)
         do {
                 if (string_id == len) return string_id;
 
-                if ((string[string_id] >= 'A' && string[string_id] <= 'B') || (string[string_id] >= 'a' && string[string_id] <= 'z')) return string_id;
+                if ((string[string_id] >= 'A' && string[string_id] <= 'Z') || (string[string_id] >= 'a' && string[string_id] <= 'z')) return string_id;
 
                 string_id++;
         }
@@ -736,7 +736,7 @@ unsigned long contains_ascii_null(const char* string)
         do {
                 if (string[string_id] == '\0') return string_id;
 
-                if ((string[string_id] >= 'A' && string[string_id] <= 'B') || (string[string_id] >= 'a' && string[string_id] <= 'z')) return string_id;
+                if ((string[string_id] >= 'A' && string[string_id] <= 'Z') || (string[string_id] >= 'a' && string[string_id] <= 'z')) return string_id;
 
                 string_id++;
         }
@@ -827,6 +827,12 @@ double string_to_float(const char* string, unsigned long count)
 
                 string_id++;
 
+		if (string_id == count)
+		{
+			if (string[0] == '-') return -float_num;
+			return float_num;
+		}
+
                 if (string[string_id] == '.')
                 {
                         string_id++;
@@ -868,6 +874,12 @@ double string_to_float_null(const char* string)
                 float_num += string[string_id] - '0';
 
                 string_id++;
+
+		if (string[string_id] == '\0')
+		{
+			if (string[0] == '-') return -float_num;
+			return float_num;
+		}
 
                 if (string[string_id] == '.')
                 {

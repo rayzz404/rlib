@@ -1,13 +1,11 @@
 #pragma once
 
-#include <unistd.h>
-#include <fcntl.h>
-#include <stdio.h>
+#include "strings.c"
 #include <stdlib.h>
 
 // couple of functions to work with binary
-
-// works only for big endian
+//
+// notice the bits are reversed by default and you should use reverse_string for such purpose
 
 /*
  * this is the function to count the bits of unsigned integer without additional zeros
@@ -133,71 +131,4 @@ char* num_to_bits_full(unsigned long count, unsigned long num)
         *ch = '\0';
 
         return bits;
-}
-
-/*
- * a function to print binary file
- *
- * we use open syscall to get the file descriptor of a file and lseek to get the position at eof
- *
- * so we get the size of the file and start reading it from start with a read syscall
- *
- * we read it to buffer char* content and close the file descriptor
- *
- * we use num_to_bits_full function to convert every single byte to a bunch of another bits and print it
- *
- * only works with posix os
- */
-
-void print_bin(const char* file_name, int flag, int mod)
-{
-        int fd = open(file_name, flag, mod);
-
-        unsigned long byte_count = lseek(fd, 0LU, SEEK_END);
-
-        lseek(fd, 0LU, SEEK_SET);
-
-        char* content = malloc(byte_count);
-
-        if (content == NULL)
-        {
-                free(content);
-                return;
-        }
-
-        read(fd, content, byte_count);
-
-        close(fd);
-
-        unsigned long byte_id = 0;
-
-        do {
-                char* bits = num_to_bits_full(count_bits(content[byte_id]), (unsigned char)content[byte_id]);
-
-                if (bits == NULL)
-                {
-                        free(bits);
-                        goto end;
-                }
-
-                if (*bits != '\0')
-                {
-                        printf("%s", bits);
-
-                        putchar(' ');
-                }
-
-                free(bits);
-
-                byte_id++;
-
-                if (byte_id == byte_count) break;
-
-                if (byte_id >= 8 && byte_id % 8 == 0) putchar('\n');
-        }
-        while (1);
-
-end:
-
-        free(content);
 }

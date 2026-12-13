@@ -24,11 +24,7 @@ struct Word* count_words(const char* input)
 
                 char* string = malloc(string_size);
 
-                if (string == NULL)
-                {
-                        free(string);
-                        return NULL;
-                }
+                if (string == NULL) return NULL;
 
                 unsigned long char_count = 0;
 
@@ -45,11 +41,7 @@ struct Word* count_words(const char* input)
 
                                         char* temp_string = realloc(string, string_size);
 
-                                        if (temp_string == NULL)
-                                        {
-                                                free(temp_string);
-                                                return NULL;
-                                        }
+                                        if (temp_string == NULL) break;
 
                                         string = temp_string;
                                 }
@@ -68,6 +60,9 @@ struct Word* count_words(const char* input)
                         unsigned long cur_word = 0;
 
                         do {
+
+				//quit the inner loop if there's no matching string
+
                                 if (cur_word == words_count)
                                 {
                                         words[cur_word].string = string;
@@ -81,11 +76,7 @@ struct Word* count_words(const char* input)
 
                                                 struct Word* temp_words = realloc(words, sizeof(struct Word) * words_size);
 
-                                                if (temp_words == NULL)
-                                                {
-                                                        free(temp_words);
-                                                        return NULL;
-                                                }
+                                                if (temp_words == NULL) break;
 
                                                 words = temp_words;
                                         }
@@ -95,7 +86,7 @@ struct Word* count_words(const char* input)
 
                                 unsigned long cur_char = 0;
 
-				//compare strings
+				//compare the strings
 
                                 do {
                                         if (words[cur_word].string[cur_char] == string[cur_char] && words[cur_word].string[cur_char] != '\0')
@@ -105,11 +96,15 @@ struct Word* count_words(const char* input)
                                 }
                                 while (1);
 
+				//string has been found. quit the outer loops
+
                                 if (words[cur_word].string[cur_char] == string[cur_char])
                                 {
                                         words[cur_word].repeats++;
                                         goto skip_loop;
                                 }
+
+				//or continue if it's not
 
                                 cur_word++;
                         }

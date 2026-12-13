@@ -45,45 +45,40 @@ struct Token* lex(const char* input)
 
                         char* string = malloc(string_size);
 
-                        if (string == NULL)
-                        {
-                                free(string);
-                                return NULL;
-                        }
+                        if (string != NULL)
+			{
+				unsigned long string_id = 0;
 
-                        unsigned long string_id = 0;
+				do {
+					string[string_id] = input[input_id];
 
-                        do {
-                                string[string_id] = input[input_id];
+					string_id++;
 
-                                string_id++;
+					if (string_id == string_size)
+					{
+						string_size *= 2;
 
-                                if (string_id == string_size)
-                                {
-                                        string_size *= 2;
+						char* temp_str = realloc(string, string_size);
 
-                                        char* temp_str = realloc(string, string_size);
+						if (temp_str == NULL) break;
 
-                                        if (temp_str == NULL)
-                                        {
-                                                free(temp_str);
-                                                return NULL;
-                                        }
+						string = temp_str;
+					}
 
-                                        string = temp_str;
-                                }
+					input_id++;
 
-                                input_id++;
+					if (input[input_id] < '0' || (input[input_id] > '9' && input[input_id] < 'A') 
+					|| (input[input_id] > 'Z' && input[input_id] < 'a') || input[input_id] > 'z') break;
+				}
+				while (1);
 
-                                if (input[input_id] < '0' || (input[input_id] > '9' && input[input_id] < 'A') || (input[input_id] > 'Z' && input[input_id] < 'a') || input[input_id] > 'z') break;
-                        }
-                        while (1);
+				string[string_id] = '\0';
 
-                        string[string_id] = '\0';
+				tokens[token_id].name = string;
 
-                        tokens[token_id].name = string;
-
-                        tokens[token_id].type = VAR;
+				tokens[token_id].type = VAR;
+			}
+			else tokens[token_id].type = NUL;
                 }
                 else if (input[input_id] >= '0' && input[input_id] <= '9')
                 {
@@ -91,86 +86,76 @@ struct Token* lex(const char* input)
 
                         char* string = malloc(string_size);
 
-                        if (string == NULL)
-                        {
-                                free(string);
-                                return NULL;
-                        }
+                        if (string != NULL)
+			{
+				unsigned long string_id = 0;
 
-                        unsigned long string_id = 0;
+				do {
 
-                        do {
+					string[string_id] = input[input_id];
 
-                                string[string_id] = input[input_id];
+					string_id++;
 
-                                string_id++;
+					if (string_id == string_size)
+					{
+						string_size *= 2;
 
-                                if (string_id == string_size)
-                                {
-                                        string_size *= 2;
+						char* temp_str = realloc(string, string_size);
 
-                                        char* temp_str = realloc(string, string_size);
+						if (temp_str == NULL) goto inc_token_id;
 
-                                        if (temp_str == NULL)
-                                        {
-                                                free(temp_str);
-                                                return NULL;
-                                        }
+						string = temp_str;
+					}
 
-                                        string = temp_str;
-                                }
+					input_id++;
 
-                                input_id++;
+					if (input[input_id] == '.')
+					{
+						do {
+							string[string_id] = input[input_id];
 
-                                if (input[input_id] == '.')
-                                {
-                                        do {
-                                                string[string_id] = input[input_id];
+							string_id++;
 
-                                                string_id++;
+							if (string_id == string_size)
+							{
+								string_size *= 2;
 
-                                                if (string_id == string_size)
-                                                {
-                                                        string_size *= 2;
+								char* temp_str = realloc(string, string_size);
 
-                                                        char* temp_str = realloc(string, string_size);
+								if (temp_str == NULL) goto inc_token_id; 
 
-                                                        if (temp_str == NULL)
-                                                        {
-                                                                free(temp_str);
-                                                                return NULL;
-                                                        }
+								string = temp_str;
+							}
 
-                                                        string = temp_str;
-                                                }
+							input_id++;
 
-                                                input_id++;
+							if (input[input_id] < '0' || input[input_id] > '9')
+							{
+								tokens[token_id].float_num = string_to_float(string, string_id);
 
-                                                if (input[input_id] < '0' || input[input_id] > '9')
-                                                {
-                                                        tokens[token_id].float_num = string_to_float(string, string_id);
+								free(string);
 
-                                                        free(string);
+								tokens[token_id].type = FLOAT;
 
-                                                        tokens[token_id].type = FLOAT;
+								goto inc_token_id;
+							}
+						}
+						while (1);
+					}
+					else if (input[input_id] < '0' || input[input_id] > '9')
+					{
+						tokens[token_id].num = string_to_unum(string, string_id);
 
-                                                        goto inc_token_id;
-                                                }
-                                        }
-                                        while (1);
-                                }
-                                else if (input[input_id] < '0' || input[input_id] > '9')
-                                {
-                                        tokens[token_id].num = string_to_unum(string, string_id);
+						free(string);
 
-                                        free(string);
+						tokens[token_id].type = INT;
 
-                                        tokens[token_id].type = INT;
-
-                                        break;
-                                }
-                        }
-                        while (1);
+						break;
+					}
+				}
+				while (1);
+			}
+			else tokens[token_id].type = NUL;
                 }
                 else if (input[input_id] == '\'')
                 {
@@ -178,41 +163,67 @@ struct Token* lex(const char* input)
 
                         char* string = malloc(string_size);
 
-                        unsigned long string_id = 0;
+			char is_end = 0;
 
-                        do {
-                                input_id++;
+			if (string != NULL)
+			{
+				unsigned long string_id = 0;
 
-                                if (input[input_id] == '\'') break;
+				do {
+					input_id++;
 
-                                string[string_id] = input[input_id];
+					if (input[input_id] == '\0') 
+					{
+						is_end = 1;
+						break;
+					}
 
-                                string_id++;
+					if (input[input_id] == '\'') break;
 
-                                if (string_id == string_size)
-                                {
-                                        string_size *= 2;
+					string[string_id] = input[input_id];
 
-                                        char* temp_str = realloc(string, string_size);
+					string_id++;
 
-                                        if (temp_str == NULL)
-                                        {
-                                                free(temp_str);
-                                                return NULL;
-                                        }
+					if (string_id == string_size)
+					{
+						string_size *= 2;
 
-                                        string = temp_str;
-                                }
-                        }
-                        while (1);
+						char* temp_str = realloc(string, string_size);
 
-                        string[string_id] = '\0';
+						if (temp_str == NULL) break;
 
-                        tokens[token_id].name = string;
+						string = temp_str;
+					}
+				}
+				while (1);
 
-                        tokens[token_id].type = STR_LIT;
+				string[string_id] = '\0';
 
-                        goto inc_input_id;
+				tokens[token_id].name = string;
+
+				tokens[token_id].type = STR_LIT;
+
+				if (is_end == 1)
+				{
+					token_id++;
+
+					if (token_id == tokens_size)
+					{
+						tokens_size *= 2;
+
+						struct Token* temp_tokens = realloc(tokens, sizeof(struct Token) * tokens_size);
+
+						if (temp_tokens == NULL) break;
+
+						tokens = temp_tokens;
+					}
+
+					break;
+				}
+			}
+			else tokens[token_id].type = NUL;
+
+			goto inc_input_id;
                 }
                 else
                 {
@@ -296,12 +307,7 @@ struct Token* lex(const char* input)
 
                         struct Token* temp_tokens = realloc(tokens, sizeof(struct Token) * tokens_size);
 
-                        if (temp_tokens == NULL)
-                        {
-                                free(tokens);
-                                free(temp_tokens);
-                                return NULL;
-                        }
+                        if (temp_tokens == NULL) break;
 
                         tokens = temp_tokens;
                 }
@@ -309,9 +315,6 @@ struct Token* lex(const char* input)
         while (1);
 
         tokens[token_id].type = END;
-
-	//very long function.
-	//I could write separate functions for this but it would be bad for perfomance i think...
 
         return tokens;
 }

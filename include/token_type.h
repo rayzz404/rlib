@@ -55,5 +55,6 @@ enum TokenType
         GREATER_EQ,
         LSHIFT,
         RSHIFT,
-        END
+        END,
+	NUL
 };

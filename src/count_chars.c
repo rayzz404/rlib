@@ -52,11 +52,7 @@ struct Char* count_chars(const char* input)
 
                         struct Char* temp_chars = realloc(chars, sizeof(struct Char) * chars_size);
 
-                        if (temp_chars == NULL)
-                        {
-                                free(temp_chars);
-                                return NULL;
-                        }
+                        if (temp_chars == NULL) break;
 
                         chars = temp_chars;
                 }
