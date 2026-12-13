@@ -52,6 +52,9 @@ static inline void print_token(const struct Token token)
                 case RSHIFT:
                         printf(">>");
                         break;
+		case NUL:
+			print("(null)");
+			break;
                 default:
                         break;
                 }
