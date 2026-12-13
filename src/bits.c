@@ -7,7 +7,7 @@
 
 // couple of functions to work with binary
 
-// works only with big endian
+// works only for big endian
 
 /*
  * this is the function to count the bits of unsigned integer without additional zeros
