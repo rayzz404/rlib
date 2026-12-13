@@ -1,9 +1,7 @@
 #pragma once
 
 #include "../include/token.h"
-
 #include "strings.c"
-
 #include <stdlib.h>
 
 /*
@@ -41,6 +39,8 @@ struct Token* lex(const char* input)
                 }
                 else if ((input[input_id] >= 'A' && input[input_id] <= 'Z') || (input[input_id] >= 'a' && input[input_id] <= 'z'))
                 {
+			//read ascii and get the string
+
                         unsigned long string_size = 2;
 
                         char* string = malloc(string_size);
@@ -82,6 +82,8 @@ struct Token* lex(const char* input)
                 }
                 else if (input[input_id] >= '0' && input[input_id] <= '9')
                 {
+			//read the digits and convert string to an integer or float number
+
                         unsigned long string_size = 2;
 
                         char* string = malloc(string_size);
@@ -159,6 +161,8 @@ struct Token* lex(const char* input)
                 }
                 else if (input[input_id] == '\'')
                 {
+			//read this and get string literal
+
                         unsigned long string_size = 2;
 
                         char* string = malloc(string_size);
@@ -205,6 +209,9 @@ struct Token* lex(const char* input)
 
 				if (is_end == 1)
 				{
+					//if this is the end of input we increase the token_id 
+					//as we do in the end of the loop and break it
+
 					token_id++;
 
 					if (token_id == tokens_size)
@@ -227,6 +234,8 @@ struct Token* lex(const char* input)
                 }
                 else
                 {
+			//in another case if this is some operator
+
                         if (input[input_id] >= '!' && input[input_id] <= '/')
                         {
                                 if (input[input_id + 1] == input[input_id])
@@ -300,6 +309,9 @@ struct Token* lex(const char* input)
         inc_token_id:
 
                 token_id++;
+
+		//realloc tokens if they're not enought
+		//if realloc returns NULL then break the loop
 
                 if (token_id == tokens_size)
                 {
