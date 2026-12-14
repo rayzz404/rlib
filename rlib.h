@@ -6,7 +6,7 @@
 #include "include/token_type.h"
 #include "include/word.h"
 
-#include "src/bits.c"
+#include "src/bin.c"
 #include "src/count_chars.c"
 #include "src/count_words.c"
 #include "src/lex.c"
