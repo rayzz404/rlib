@@ -50,11 +50,9 @@ char* num_to_bits(const unsigned long count, unsigned long num)
 {
         char* bits = malloc(count + 1);
 
-        if (bits == NULL)
-        {
-                free(bits);
-                return NULL;
-        }
+	//you need to pass count as length not count + 1
+
+        if (bits == NULL) return NULL;
 
         char* ch = bits;
 
@@ -78,57 +76,56 @@ char* num_to_bits(const unsigned long count, unsigned long num)
         return bits;
 }
 
-// same function but we fill integer with zeros if it's not a multiple of 8
+//this fills integer with zeros if it's not a multiple of 8
+//
+//you need to reverse string at first to get the correct result
 
-char* num_to_bits_full(unsigned long count, unsigned long num)
+char* fill_bin(const char* string, unsigned long count)
 {
-        char zeros_add = 0;
+        char zero_add = 0;
 
         do {
                 if (count >= 8 && count % 8 == 0) break;
 
                 count++;
 
-                zeros_add++;
+                zero_add++;
         }
         while (1);
 
-        char* bits = malloc(count + 1);
+	char* new_string = malloc(count + 1 + zero_add);
 
-        if (bits == NULL)
-        {
-                free(bits);
-                return NULL;
-        }
+	if (new_string == NULL) return new_string;
 
-        char* ch = bits;
+	unsigned long new_id = 0;
 
         do {
-                if (num == 0) break;
+                if (zero_add == 0)
+		{
+			unsigned long string_id = 0;
 
-                if (num & 1)
-                        *ch = '1';
-                else
-                        *ch = '0';
+			do
+			{
+				if (string[string_id] == '\0') break;
 
-                num >>= 1;
+				new_string[new_id + string_id] = string[string_id];
 
-                ch++;
+				string_id++;
+			}
+			while (1);
+
+			break;
+		}
+
+		new_string[new_id] = '0';
+
+                zero_add--;
+
+		new_id++;
         }
         while (1);
 
-        do {
-                if (zeros_add == 0) break;
+        new_string[count + zero_add] = '\0';
 
-                *ch = '0';
-
-                ch++;
-
-                zeros_add--;
-        }
-        while (1);
-
-        *ch = '\0';
-
-        return bits;
+        return new_string;
 }

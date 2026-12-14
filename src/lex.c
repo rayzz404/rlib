@@ -7,7 +7,7 @@
 /*
  * the lexer for some pl i didn't release yet
  *
- * it looks whether it is a string, number or anything and creates separate tokens from this
+ * it looks if it's a string, number or anything and creates separate tokens from this
  *
  * doesn't use state machine or anything it just checks characters directly the simplest way
  * because I didn't figure out how to do it without making the function slower
