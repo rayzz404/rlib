@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 /*
- * the lexer
+ * the lexer for some pl i didn't release yet
  *
  * it looks whether it is a string, number or anything and creates separate tokens from this
  *
@@ -15,7 +15,7 @@
  * works only with ascii for now
  */
 
-struct Token* lex(const char* input)
+struct Token* lex(const char* input, const unsigned long len)
 {
         unsigned long tokens_size = 2;
 
@@ -30,7 +30,7 @@ struct Token* lex(const char* input)
         unsigned long input_id = 0, token_id = 0;
 
         do {
-                if (input[input_id] == '\0') break;
+		if (input_id == len) break;
 
                 if (input[input_id] <= ' ' || input[input_id] == 127)
                 {
@@ -93,6 +93,8 @@ struct Token* lex(const char* input)
 				unsigned long string_id = 0;
 
 				do {
+					//optimization tip for future: this entire string check could be replaced 
+					//with something like goto but i don't do it cuz i don't know how properly 
 
 					string[string_id] = input[input_id];
 
@@ -114,6 +116,8 @@ struct Token* lex(const char* input)
 					if (input[input_id] == '.')
 					{
 						do {
+							//this just repeats what we did before
+
 							string[string_id] = input[input_id];
 
 							string_id++;
@@ -176,13 +180,15 @@ struct Token* lex(const char* input)
 				do {
 					input_id++;
 
-					if (input[input_id] == '\0') 
+					if (input_id == len) 
 					{
 						is_end = 1;
 						break;
 					}
 
 					if (input[input_id] == '\'') break;
+
+					//some parts repeat here
 
 					string[string_id] = input[input_id];
 
@@ -211,6 +217,8 @@ struct Token* lex(const char* input)
 				{
 					//if this is the end of input we increase the token_id 
 					//as we do in the end of the loop and break it
+
+					//this is could be replaced too
 
 					token_id++;
 
