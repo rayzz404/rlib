@@ -34,7 +34,7 @@ unsigned long count_bits(unsigned long num)
 }
 
 /*
- * a function to convert unsigned integer to bits as string
+ * a function to convert unsigned decimal integer to binary as string
  *
  * you pass the result of previous function as first argument to allocate the string for our bits
  * and unsigned integer as second argument
@@ -46,7 +46,7 @@ unsigned long count_bits(unsigned long num)
  * then we right-shift the integer until it's 0 as we did in the previous function
  */
 
-char* num_to_bits(const unsigned long count, unsigned long num)
+char* dec_to_bin(const unsigned long count, unsigned long num)
 {
         char* bits = malloc(count + 1);
 

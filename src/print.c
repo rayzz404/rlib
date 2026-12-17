@@ -115,9 +115,27 @@ void print_words(const struct Word* words)
 
                 putchar(' ');
 
-                printf("%lu", words[word_id].repeats);
+                printf("%lu\n", words[word_id].repeats);
 
-                putchar('\n');
+                word_id++;
+        }
+        while (1);
+}
+
+//prints words with names
+
+void print_words_names(const struct Word* words)
+{
+        unsigned long word_id = 0;
+
+        do {
+                if (words[word_id].string == NULL) break;
+
+                printf("string: %s", words[word_id].string);
+
+                putchar(' ');
+
+                printf("repeats: %lu\n", words[word_id].repeats);
 
                 word_id++;
         }
@@ -131,13 +149,31 @@ void print_chars(const struct Char* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-                putchar(chars[cur_char].ch);
+		printf("%c", chars[cur_char].ch);
 
                 putchar(' ');
 
-                printf("%lu", chars[cur_char].repeats);
+                printf("%lu\n", chars[cur_char].repeats);
 
-                putchar('\n');
+                cur_char++;
+        }
+        while (1);
+}
+
+//prints chars with names
+
+void print_chars_names(const struct Char* chars)
+{
+        unsigned long cur_char = 0;
+
+        do {
+                if (chars[cur_char].ch == '\0') break;
+
+		printf("char: %c", chars[cur_char].ch);
+
+                putchar(' ');
+
+                printf("repeats: %lu\n", chars[cur_char].repeats);
 
                 cur_char++;
         }

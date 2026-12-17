@@ -150,7 +150,7 @@ struct Token* lex(const char* input, const unsigned long len)
 					}
 					else if (input[input_id] < '0' || input[input_id] > '9')
 					{
-						tokens[token_id].num = string_to_unum(string, string_id);
+						tokens[token_id].num = string_to_uint(string, string_id);
 
 						free(string);
 
