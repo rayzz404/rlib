@@ -7,9 +7,11 @@
 the library is written without any ai. 0 lines was vibecoded.
 
 # examples
-
-binary manipulations
 ```c
+	//
+	//several binary manipulations
+	//
+
 	unsigned long number = 503;
 
 	printf("number = %lu\n", number);
@@ -45,9 +47,10 @@ binary manipulations
 
 	free(num_copy);
 	num_copy = NULL;
-```
-count the characters & repeats of them in a string
-```c
+
+	//
+	//count the character repeats
+	//
 
 	struct Char* chars = count_chars(full);
 
@@ -61,9 +64,11 @@ count the characters & repeats of them in a string
 	print_chars(chars);
 
 	free_chars(&chars);
-```
-count the words & repeats of them in a strings
-```c
+
+	//
+	//count the word repeats
+	//
+
 	char* word_string = "test test idk\0";
 
 	printf("string = %s\n", word_string);
@@ -77,9 +82,11 @@ count the words & repeats of them in a strings
 	print_words(words);
 	
 	free_words(&words);
-```
-lexing
-```c
+
+	//
+	//lexing & parsing
+	//
+
 	char* string = "a = 5 * (3 * 2) - 1\0";
 
 	printf("input = %s\n", string);
@@ -101,9 +108,7 @@ lexing
 	//tokenize the string
 
 	print_tokens(tokens);
-```
-parse the tokens
-```c
+
 	struct Node* root = parse(tokens);
 
 	//parse the string
@@ -113,9 +118,11 @@ parse the tokens
 	free_nodes(&root);
 
 	free_tokens(&tokens);
-```
-several string manipulations
-```c
+
+	//
+	//several string manipulations
+	//
+
 	char* only = keyword_only(string, "(3 * 2)\0");
 
 	//get only keyword from the string
@@ -182,6 +189,8 @@ several string manipulations
 
 	char* trimmed = trim_string(some_string, 7, 13);
 
+	//trim string
+
 	printf("second string = %s\n", trimmed);
 
 	free(trimmed);
@@ -191,12 +200,16 @@ several string manipulations
 
 	char* trim_lines = string_lines(lines, 4, 2);
 
+	//trim lines
+
 	printf("trimmed lines = %s\n", trim_lines);
 
 	free(trim_lines);
 	trim_lines = NULL;
 
 	char* trim_lines2 = string_lines2(lines, 1, 3);
+
+	//trim only lines (not starting from character, just lines)
 
 	if (trim_lines2 != NULL) printf("trimmed lines 2 = %s\n", trim_lines2);
 
@@ -209,81 +222,100 @@ several string manipulations
 
 	repl_string(&some_string2, 0, "no\0");
 
+	//replace im with no
+
 	printf("replaced = %s\n", some_string2);
 
 	free(some_string2);
 	some_string = NULL;
-```
-number manipulations
-```c
-	unsigned char tens = uint_tens(number);
 
-	char* uint_string = uint_to_string_null(number, tens);
+	//
+	//number manipulations
+	//
 
-	printf("unsigned number string = %s\n", uint_string);
+	unsigned char tens = unum_tens(number);
+
+	char* unum_string = unum_to_string_null(number, tens);
+
+	//convert 503 into "503" string
+
+	printf("unsigned number string = %s\n", unum_string);
 
 	char msg[23] = "unsigned with length = ";
 
-	char* uint_string_len = uint_to_string(number, tens);
+	char* unum_string_len = unum_to_string(number, tens);
+	
+	//convert 503 into "503" string using length
 
 	write(1, msg, 23);
 
-	write(1, uint_string_len, tens);
+	write(1, unum_string_len, tens);
 
 	putchar('\n');
 
-	long negnum = -503;
+	long neg = -503;
 
-	unsigned char neg_tens = negnum_tens(negnum);
+	unsigned char negtens = neg_tens(neg);
 
-	char* negnum_string = negnum_to_string_null(negnum, neg_tens);
+	char* neg_string = neg_to_string_null(neg, negtens);
+	
+	//convert -503 into "-503" string
 
-	printf("negative number string = %s\n", negnum_string);
+	printf("negative number string = %s\n", neg_string);
 
 	char msg2[23] = "negative with length = ";
 
-	char* negnum_string_len = negnum_to_string(negnum, neg_tens);
+	char* neg_string_len = neg_to_string(neg, negtens);
+	
+	//convert -503 into "-503" string using length
 
 	write(1, msg2, 23);
 
-	write(1, negnum_string_len, neg_tens + 1);
+	write(1, neg_string_len, negtens + 1);
 
 	putchar('\n');
+	
+	//convert "-503" into -503 string using length
 
-	long neg_num = string_to_negnum(negnum_string_len, neg_tens + 1);
+	long neg_num = string_to_neg(neg_string_len, negtens + 1);
 
 	printf("negative number = %ld\n", neg_num);
 
-	free(negnum_string_len);
-	negnum_string_len = NULL;
+	free(neg_string_len);
+	neg_string_len = NULL;
+	
+	//convert "-503" into -503 string using '\0'
 
-	long neg_num_null = string_to_negnum_null(negnum_string);
+	long neg_num_null = string_to_neg_null(neg_string);
 
 	printf("negative number with null = %ld\n", neg_num_null);
 
-	free(negnum_string);
-	negnum_string = NULL;
-
-	unsigned long uint = string_to_uint(uint_string_len, tens);
-
-	printf("unsigned number = %lu\n", uint);
-
-	free(uint_string_len);
-	uint_string_len = NULL;
+	free(neg_string);
+	neg_string = NULL;
 	
-	unsigned long uint_null = string_to_uint_null(uint_string);
+	//convert "503" into 503 string using length
 
-	printf("unsigned number with null = %lu\n", uint_null);
+	unsigned long unum = string_to_unum(unum_string_len, tens);
 
-	free(uint_string);
-	uint_string = NULL;
+	printf("unsigned number = %lu\n", unum);
 
-	//do some manipulation with the float string
+	free(unum_string_len);
+	unum_string_len = NULL;
+	
+	//convert "503" into 503 string using null
+	
+	unsigned long unum_null = string_to_unum_null(unum_string);
 
-	char* fstring = "-1.5";
+	printf("unsigned number with null = %lu\n", unum_null);
+
+	free(unum_string);
+	unum_string = NULL;
+
+	//do some manipulation with float number
+
+	char* fstring = "-1.5\0";
 
 	double fnum = string_to_float_null(fstring);
 
-	printf("float = %f\n", fnum);
-
+	printf("float number = %f\n", fnum);
 ```
