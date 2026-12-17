@@ -311,7 +311,7 @@ the library is written without any ai. 0 lines was vibecoded.
 	free(unum_string);
 	unum_string = NULL;
 
-	//do some manipulation with float number
+	//convert string as float number to an actual float number
 
 	char* fstring = "-1.5\0";
 
