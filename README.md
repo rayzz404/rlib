@@ -10,11 +10,8 @@ also you can watch the showcase on my yt channel
 https://www.youtube.com/watch?v=xHFumVJIino
 
 # examples
+binary manipulations
 ```c
-	//
-	//several binary manipulations
-	//
-
 	unsigned long number = 503;
 
 	printf("number = %lu\n", number);
@@ -51,11 +48,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 	free(num_copy);
 	num_copy = NULL;
 ```
+count the characters & repeats of them
 ```c
-	//
-	//count the character repeats
-	//
-
 	struct Char* chars = count_chars(full);
 
 	//how many times single characters been repeated in binary
@@ -69,11 +63,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 
 	free_chars(&chars);
 ```
+count the words & repeats of them in a string
 ```c
-	//
-	//count the word repeats
-	//
-
 	char* word_string = "test test idk\0";
 
 	printf("string = %s\n", word_string);
@@ -88,11 +79,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 	
 	free_words(&words);
 ```
+lexing & parsing (idk what language possibly be this)
 ```c
-	//
-	//lexing & parsing
-	//
-
 	char* string = "a = 5 * (3 * 2) - 1\0";
 
 	printf("input = %s\n", string);
@@ -125,11 +113,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 
 	free_tokens(&tokens);
 ```
+string manipulations (if you ever need this)
 ```c
-	//
-	//several string manipulations
-	//
-
 	char* only = keyword_only(string, "(3 * 2)\0");
 
 	//get only keyword from the string
@@ -236,11 +221,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 	free(some_string2);
 	some_string = NULL;
 ```
+manipulations with numbers
 ```c
-	//
-	//number manipulations
-	//
-
 	unsigned char tens = unum_tens(number);
 
 	char* unum_string = unum_to_string_null(number, tens);
