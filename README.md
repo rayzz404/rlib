@@ -50,7 +50,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 
 	free(num_copy);
 	num_copy = NULL;
-
+```
+```c
 	//
 	//count the character repeats
 	//
@@ -67,7 +68,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 	print_chars(chars);
 
 	free_chars(&chars);
-
+```
+```c
 	//
 	//count the word repeats
 	//
@@ -85,7 +87,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 	print_words(words);
 	
 	free_words(&words);
-
+```
+```c
 	//
 	//lexing & parsing
 	//
@@ -121,7 +124,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 	free_nodes(&root);
 
 	free_tokens(&tokens);
-
+```
+```c
 	//
 	//several string manipulations
 	//
@@ -231,7 +235,8 @@ https://www.youtube.com/watch?v=xHFumVJIino
 
 	free(some_string2);
 	some_string = NULL;
-
+```
+```c
 	//
 	//number manipulations
 	//
