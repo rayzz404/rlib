@@ -1,337 +1,337 @@
 void examples()
 {
-	//
-	//several binary manipulations
-	//
+        //
+        // several binary manipulations
+        //
 
-	unsigned long number = 503;
+        unsigned long number = 503;
 
-	printf("number = %lu\n", number);
+        printf("number = %lu\n", number);
 
-	//our number (for example 503)
+        // our number (for example 503)
 
-	unsigned long count = count_bits(number);
+        unsigned long count = count_bits(number);
 
-	//count the bits 
+        // count the bits
 
-	printf("bit count = %lu\n", count);
+        printf("bit count = %lu\n", count);
 
-	char* num = dec_to_bin(count, number);
+        char* num = dec_to_bin(count, number);
 
-	//convert our decimal to binary
+        // convert our decimal to binary
 
-	printf("bits = %s\n", num);
+        printf("bits = %s\n", num);
 
-	char* num_copy = reverse_string_copy(num, count);
+        char* num_copy = reverse_string_copy(num, count);
 
-	//reverse it to look correct 
+        // reverse it to look correct
 
-	printf("reversed = %s\n", num_copy);
+        printf("reversed = %s\n", num_copy);
 
-	free(num);
-	num = NULL;
+        free(num);
+        num = NULL;
 
-	char* full = fill_bin(num_copy, count);
+        char* full = fill_bin(num_copy, count);
 
-	//fill with zeros
+        // fill with zeros
 
-	printf("filled = %s\n", full);
+        printf("filled = %s\n", full);
 
-	free(num_copy);
-	num_copy = NULL;
+        free(num_copy);
+        num_copy = NULL;
 
-	//
-	//count the character repeats
-	//
+        //
+        // count the character repeats
+        //
 
-	struct Char* chars = count_chars(full);
+        struct Char* chars = count_chars(full);
 
-	//how many times single characters been repeated in binary
+        // how many times single characters been repeated in binary
 
-	free(full);
-	full = NULL;	
+        free(full);
+        full = NULL;
 
-	print_chars_names(chars);
+        print_chars_names(chars);
 
-	print_chars(chars);
+        print_chars(chars);
 
-	free_chars(&chars);
+        free_chars(&chars);
 
-	//count with positions
+        // count with positions
 
-	char* hi = "hiiidii\0";
+        char* hi = "hiiidii\0";
 
-	struct CharPos* poschar = chars_pos(hi);
+        struct CharPos* poschar = chars_pos(hi);
 
-	print_chpos_names(poschar);
+        print_chpos_names(poschar);
 
-	free_chars_pos(&poschar);
-	poschar = NULL;
+        free_chars_pos(&poschar);
+        poschar = NULL;
 
-	//the characters
+        // the characters
 
-	char* hi2 = "hello world hello\0";
+        char* hi2 = "hello world hello\0";
 
-	struct WordPos* posword = words_pos(hi2);
+        struct WordPos* posword = words_pos(hi2);
 
-	print_wordpos_names(posword);
+        print_wordpos_names(posword);
 
-	free_words_pos(&posword);
-	posword = NULL;
+        free_words_pos(&posword);
+        posword = NULL;
 
-	//the words(strings)
+        // the words(strings)
 
-	//
-	//count the word repeats
-	//
+        //
+        // count the word repeats
+        //
 
-	char* word_string = "test test idk\0";
+        char* word_string = "test test idk\0";
 
-	printf("string = %s\n", word_string);
+        printf("string = %s\n", word_string);
 
-	struct Word* words = count_words(word_string);
+        struct Word* words = count_words(word_string);
 
-	//how many times each word has been repeated in the word_string
+        // how many times each word has been repeated in the word_string
 
-	print_words_names(words);
+        print_words_names(words);
 
-	print_words(words);
-	
-	free_words(&words);
+        print_words(words);
 
-	//
-	//lexing & parsing
-	//
+        free_words(&words);
 
-	char* string = "a = 5 * (3 * 2) - 1\0";
+        //
+        // lexing & parsing
+        //
 
-	printf("input = %s\n", string);
+        char* string = "a = 5 * (3 * 2) - 1\0";
 
-	unsigned long string_size = strlen(string);
+        printf("input = %s\n", string);
 
-	//get the length of the string
+        unsigned long string_size = strlen(string);
 
-	char* string1 = malloc(string_size + 1);
-	
-	memcpy(string1, string, string_size);
+        // get the length of the string
 
-	//copy the string so we can edit this
+        char* string1 = malloc(string_size + 1);
 
-	string1[string_size] = '\0';
+        memcpy(string1, string, string_size);
 
-	struct Token* tokens = lex(string1, string_size);
+        // copy the string so we can edit this
 
-	//tokenize the string
+        string1[string_size] = '\0';
 
-	print_tokens(tokens);
+        struct Token* tokens = lex(string1, string_size);
 
-	struct Node* root = parse(tokens);
+        // tokenize the string
 
-	//parse the string
+        print_tokens(tokens);
 
-	print_nodes(root, 0);
+        struct Node* root = parse(tokens);
 
-	free_nodes(&root);
+        // parse the string
 
-	free_tokens(&tokens);
+        print_nodes(root, 0);
 
-	//
-	//several string manipulations
-	//
+        free_nodes(&root);
 
-	char* only = keyword_only(string, "(3 * 2)\0");
+        free_tokens(&tokens);
 
-	//get only keyword from the string
+        //
+        // several string manipulations
+        //
 
-	printf("only keyword: %s\n", only);
+        char* only = keyword_only(string, "(3 * 2)\0");
 
-	free(only);
-	only = NULL;
+        // get only keyword from the string
 
-	char* no_string = cut_string(string1, "*\0");
+        printf("only keyword: %s\n", only);
 
-	//cut * from this
+        free(only);
+        only = NULL;
 
-	printf("cutted = %s\n", no_string);
+        char* no_string = cut_string(string1, "*\0");
 
-	free(no_string);
-	no_string = NULL;
+        // cut * from this
 
-	//another string
+        printf("cutted = %s\n", no_string);
 
-	char* string2 = "hello my name is ivan\0";
+        free(no_string);
+        no_string = NULL;
 
-	printf("string = %s\n", string2);
+        // another string
 
-	unsigned long string2_size = strlen(string2);
+        char* string2 = "hello my name is ivan\0";
 
-	char* str2 = malloc(string2_size + 1);
+        printf("string = %s\n", string2);
 
-	memcpy(str2, string2, string2_size);
+        unsigned long string2_size = strlen(string2);
 
-	//copy the string so we can edit it
+        char* str2 = malloc(string2_size + 1);
 
-	str2[string2_size] = '\0';
+        memcpy(str2, string2, string2_size);
 
-	char* rem_string = remove_string(str2, "name\0");
+        // copy the string so we can edit it
 
-	//remove "name" from string
+        str2[string2_size] = '\0';
 
-	printf("removed = %s\n", rem_string);
+        char* rem_string = remove_string(str2, "name\0");
 
-	free(rem_string);
-	rem_string = NULL;
+        // remove "name" from string
 
-	char* comb = comb_strings_two(string1, string2);
+        printf("removed = %s\n", rem_string);
 
-	//combine "a = 5 * (3 * 2) - 1" with "hello my name is ivan"
+        free(rem_string);
+        rem_string = NULL;
 
-	printf("combined = %s\n", comb);
+        char* comb = comb_strings_two(string1, string2);
 
-	free(comb);
-	comb = NULL;
+        // combine "a = 5 * (3 * 2) - 1" with "hello my name is ivan"
 
-	free(string1);
-	string1 = NULL;
+        printf("combined = %s\n", comb);
 
-	free(str2);
-	str2 = NULL;
+        free(comb);
+        comb = NULL;
 
-	//some another string obviously
+        free(string1);
+        string1 = NULL;
 
-	char* some_string = "string string string\0";
+        free(str2);
+        str2 = NULL;
 
-	printf("string = %s\n", some_string);
+        // some another string obviously
 
-	char* trimmed = trim_string(some_string, 7, 13);
+        char* some_string = "string string string\0";
 
-	//trim string
+        printf("string = %s\n", some_string);
 
-	printf("second string = %s\n", trimmed);
+        char* trimmed = trim_string(some_string, 7, 13);
 
-	free(trimmed);
-	trimmed = NULL;
+        // trim string
 
-	char* lines = "line1\nline2\nline3\0";
+        printf("second string = %s\n", trimmed);
 
-	char* trim_lines = string_lines(lines, 4, 2);
+        free(trimmed);
+        trimmed = NULL;
 
-	//trim lines
+        char* lines = "line1\nline2\nline3\0";
 
-	printf("trimmed lines = %s\n", trim_lines);
+        char* trim_lines = string_lines(lines, 4, 2);
 
-	free(trim_lines);
-	trim_lines = NULL;
+        // trim lines
 
-	char* trim_lines2 = string_lines2(lines, 1, 3);
+        printf("trimmed lines = %s\n", trim_lines);
 
-	//trim only lines (not starting from character, just lines) without \n
+        free(trim_lines);
+        trim_lines = NULL;
 
-	printf("trimmed lines 2 = %s\n", trim_lines2);
+        char* trim_lines2 = string_lines2(lines, 1, 3);
 
-	free(trim_lines2);
-	trim_lines2 = NULL;
+        // trim only lines (not starting from character, just lines) without \n
 
-	char* some_string2 = malloc(9);
-	
-	memcpy(some_string2, "im tired\0", 9);
+        printf("trimmed lines 2 = %s\n", trim_lines2);
 
-	printf("string to use with repl_string = %s\n", some_string2);
+        free(trim_lines2);
+        trim_lines2 = NULL;
 
-	repl_string(&some_string2, 0, "no\0");
+        char* some_string2 = malloc(9);
 
-	//replace im with no
+        memcpy(some_string2, "im tired\0", 9);
 
-	printf("replaced = %s\n", some_string2);
+        printf("string to use with repl_string = %s\n", some_string2);
 
-	free(some_string2);
-	some_string = NULL;
+        repl_string(&some_string2, 0, "no\0");
 
-	//
-	//number manipulations
-	//
+        // replace im with no
 
-	unsigned char tens = unum_tens(number);
+        printf("replaced = %s\n", some_string2);
 
-	char* unum_string = unum_to_string_null(number, tens);
+        free(some_string2);
+        some_string = NULL;
 
-	//convert 503 into "503" string
+        //
+        // number manipulations
+        //
 
-	printf("unsigned number string = %s\n", unum_string);
+        unsigned char tens = unum_tens(number);
 
-	char msg[23] = "unsigned with length = ";
+        char* unum_string = unum_to_string_null(number, tens);
 
-	char* unum_string_len = unum_to_string(number, tens);
-	
-	//convert 503 into "503" string using length
+        // convert 503 into "503" string
 
-	write(1, msg, 23);
+        printf("unsigned number string = %s\n", unum_string);
 
-	write(1, unum_string_len, tens);
+        char msg[23] = "unsigned with length = ";
 
-	putchar('\n');
+        char* unum_string_len = unum_to_string(number, tens);
 
-	long neg = -503;
+        // convert 503 into "503" string using length
 
-	unsigned char negtens = neg_tens(neg);
+        write(1, msg, 23);
 
-	char* neg_string = neg_to_string_null(neg, negtens);
-	
-	//convert -503 into "-503" string
+        write(1, unum_string_len, tens);
 
-	printf("negative number string = %s\n", neg_string);
+        putchar('\n');
 
-	char msg2[23] = "negative with length = ";
+        long neg = -503;
 
-	char* neg_string_len = neg_to_string(neg, negtens);
-	
-	//convert -503 into "-503" string using length
+        unsigned char negtens = neg_tens(neg);
 
-	write(1, msg2, 23);
+        char* neg_string = neg_to_string_null(neg, negtens);
 
-	write(1, neg_string_len, negtens + 1);
+        // convert -503 into "-503" string
 
-	putchar('\n');
-	
-	//convert "-503" into -503 string using length
+        printf("negative number string = %s\n", neg_string);
 
-	long neg_num = string_to_neg(neg_string_len, negtens + 1);
+        char msg2[23] = "negative with length = ";
 
-	printf("negative number = %ld\n", neg_num);
+        char* neg_string_len = neg_to_string(neg, negtens);
 
-	free(neg_string_len);
-	neg_string_len = NULL;
-	
-	//convert "-503" into -503 string using '\0'
+        // convert -503 into "-503" string using length
 
-	long neg_num_null = string_to_neg_null(neg_string);
+        write(1, msg2, 23);
 
-	printf("negative number with null = %ld\n", neg_num_null);
+        write(1, neg_string_len, negtens + 1);
 
-	free(neg_string);
-	neg_string = NULL;
-	
-	//convert "503" into 503 string using length
+        putchar('\n');
 
-	unsigned long unum = string_to_unum(unum_string_len, tens);
+        // convert "-503" into -503 string using length
 
-	printf("unsigned number = %lu\n", unum);
+        long neg_num = string_to_neg(neg_string_len, negtens + 1);
 
-	free(unum_string_len);
-	unum_string_len = NULL;
-	
-	//convert "503" into 503 string using null
-	
-	unsigned long unum_null = string_to_unum_null(unum_string);
+        printf("negative number = %ld\n", neg_num);
 
-	printf("unsigned number with null = %lu\n", unum_null);
+        free(neg_string_len);
+        neg_string_len = NULL;
 
-	free(unum_string);
-	unum_string = NULL;
+        // convert "-503" into -503 string using '\0'
 
-	//do some manipulation with float number
+        long neg_num_null = string_to_neg_null(neg_string);
 
-	char* fstring = "-1.5\0";
+        printf("negative number with null = %ld\n", neg_num_null);
 
-	double fnum = string_to_float_null(fstring);
+        free(neg_string);
+        neg_string = NULL;
+
+        // convert "503" into 503 string using length
+
+        unsigned long unum = string_to_unum(unum_string_len, tens);
+
+        printf("unsigned number = %lu\n", unum);
+
+        free(unum_string_len);
+        unum_string_len = NULL;
+
+        // convert "503" into 503 string using null
+
+        unsigned long unum_null = string_to_unum_null(unum_string);
+
+        printf("unsigned number with null = %lu\n", unum_null);
+
+        free(unum_string);
+        unum_string = NULL;
+
+        // do some manipulation with float number
+
+        char* fstring = "-1.5\0";
+
+        double fnum = string_to_float_null(fstring);
 }

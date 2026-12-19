@@ -10,9 +10,7 @@
 
 #include "src/bin.c"
 #include "src/count_chars.c"
-#include "src/chars_pos.c"
 #include "src/count_words.c"
-#include "src/words_pos.c"
 #include "src/lex.c"
 #include "src/mem_cpy.c"
 #include "src/parse.c"

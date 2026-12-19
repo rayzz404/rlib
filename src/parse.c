@@ -3,8 +3,8 @@
 #include "../include/node.h"
 #include <stdlib.h>
 
-//it uses recursive descent to parse tokens
-//you must do your own functions if you gonna make your own language
+// it uses recursive descent to parse tokens
+// you must do your own functions if you gonna make your own language
 
 struct Node *block(struct Token* tokens[]), *end(struct Token* tokens[]), *cmp(struct Token* tokens[]), *mov(struct Token* tokens[]), *eq(struct Token* tokens[]);
 struct Node *less_greater(struct Token* tokens[]), *bit_or(struct Token* tokens[]), *bit_xor(struct Token* tokens[]), *bit_and(struct Token* tokens[]), *enumer(struct Token* tokens[]);

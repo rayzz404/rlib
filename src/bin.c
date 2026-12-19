@@ -52,7 +52,7 @@ char* dec_to_bin(const unsigned long count, unsigned long num)
 {
         char* bits = malloc(count + 1);
 
-	//you need to pass count as length not count + 1
+        // you need to pass count as length not count + 1
 
         if (bits == NULL) return NULL;
 
@@ -78,7 +78,7 @@ char* dec_to_bin(const unsigned long count, unsigned long num)
         return bits;
 }
 
-//this fills integer with zeros if it's not a multiple of 8
+// this fills integer with zeros if it's not a multiple of 8
 
 char* fill_bin(const char* string, unsigned long count)
 {
@@ -93,35 +93,34 @@ char* fill_bin(const char* string, unsigned long count)
         }
         while (1);
 
-	char* new_string = malloc(count + 1 + zero_add);
+        char* new_string = malloc(count + 1 + zero_add);
 
-	if (new_string == NULL) return new_string;
+        if (new_string == NULL) return new_string;
 
-	unsigned long new_id = 0;
+        unsigned long new_id = 0;
 
         do {
                 if (zero_add == 0)
-		{
-			unsigned long string_id = 0;
+                {
+                        unsigned long string_id = 0;
 
-			do
-			{
-				if (string[string_id] == '\0') break;
+                        do {
+                                if (string[string_id] == '\0') break;
 
-				new_string[new_id + string_id] = string[string_id];
+                                new_string[new_id + string_id] = string[string_id];
 
-				string_id++;
-			}
-			while (1);
+                                string_id++;
+                        }
+                        while (1);
 
-			break;
-		}
+                        break;
+                }
 
-		new_string[new_id] = '0';
+                new_string[new_id] = '0';
 
                 zero_add--;
 
-		new_id++;
+                new_id++;
         }
         while (1);
 

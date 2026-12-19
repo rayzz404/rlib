@@ -1,8 +1,8 @@
 #pragma once
 
-//custom mem_cpy
+// custom mem_cpy
 
-//that one only copies orig from start to end instead of everything like the original memcpy does
+// that one only copies orig from start to end instead of everything like the original memcpy does
 
 void* mem_cpy_from(void* copy, const void* orig, unsigned long start, unsigned long end)
 {

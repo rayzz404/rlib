@@ -1,8 +1,6 @@
 #pragma once
 
-#include "unistd.h"
 #include <stdlib.h>
-
 #include <string.h>
 
 /*
@@ -24,11 +22,7 @@ void print_str_variants(const char* main_string, unsigned long string_id, unsign
 
         char* string = malloc(len);
 
-        if (string == NULL)
-        {
-                free(string);
-                return;
-        }
+        if (string == NULL) return;
 
         string = memcpy(string, main_string, len);
 
@@ -39,11 +33,7 @@ void print_str_variants(const char* main_string, unsigned long string_id, unsign
 
                 string[string_id] = ch;
 
-                if (string_id == 0 || ch != start_char) write(1, string, len);
-
-		char* newline = "\n";
-
-		write(1, newline, 1);
+                if (string_id == 0 || ch != start_char) printf("%s\n", string);
 			
                 print_str_variants(string, string_id + 1, len, start_char, end_char);
 

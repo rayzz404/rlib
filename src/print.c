@@ -1,11 +1,11 @@
 #pragma once
 
-#include "../include/token.h"
-#include "../include/node.h"
-#include "../include/word.h"
-#include "../include/word_pos.h"
 #include "../include/char.h"
 #include "../include/char_pos.h"
+#include "../include/node.h"
+#include "../include/token.h"
+#include "../include/word.h"
+#include "../include/word_pos.h"
 
 #include <stdio.h>
 
@@ -59,9 +59,9 @@ static inline void print_token(const struct Token token)
                 case RSHIFT:
                         printf(">>");
                         break;
-		case NUL:
-			printf("(null)");
-			break;
+                case NUL:
+                        printf("(null)");
+                        break;
                 default:
                         break;
                 }
@@ -129,7 +129,7 @@ void print_words(const struct Word* words)
         while (1);
 }
 
-//prints words with names
+// prints words with names
 
 void print_words_names(const struct Word* words)
 {
@@ -156,7 +156,7 @@ void print_chars(const struct Char* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-		printf("%c", chars[cur_char].ch);
+                printf("%c", chars[cur_char].ch);
 
                 putchar(' ');
 
@@ -167,7 +167,7 @@ void print_chars(const struct Char* chars)
         while (1);
 }
 
-//prints chars with names
+// prints chars with names
 
 void print_chars_names(const struct Char* chars)
 {
@@ -176,7 +176,7 @@ void print_chars_names(const struct Char* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-		printf("char: %c", chars[cur_char].ch);
+                printf("char: %c", chars[cur_char].ch);
 
                 putchar(' ');
 
@@ -194,30 +194,29 @@ void print_chpos(const struct CharPos* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-		printf("%c", chars[cur_char].ch);
+                printf("%c", chars[cur_char].ch);
 
                 putchar(' ');
 
                 printf("%lu\n", chars[cur_char].repeats);
 
-		unsigned long cur_pos = 0;
+                unsigned long cur_pos = 0;
 
-		do
-		{
-			if (cur_pos == chars[cur_char].pos_count) break;
+                do {
+                        if (cur_pos == chars[cur_char].pos_count) break;
 
-			printf("%lu\n", chars[cur_char].position[cur_pos]);
+                        printf("%lu\n", chars[cur_char].position[cur_pos]);
 
-			cur_pos++;
-		}
-		while (1);
-                
+                        cur_pos++;
+                }
+                while (1);
+
                 cur_char++;
         }
         while (1);
 }
 
-//prints chars with names
+// prints chars with names
 
 void print_chpos_names(const struct CharPos* chars)
 {
@@ -226,23 +225,22 @@ void print_chpos_names(const struct CharPos* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-		printf("char: %c", chars[cur_char].ch);
+                printf("char: %c", chars[cur_char].ch);
 
                 putchar(' ');
 
                 printf("repeats: %lu\n", chars[cur_char].repeats);
-		
-		unsigned long cur_pos = 0;
 
-		do
-		{
-			if (cur_pos == chars[cur_char].pos_count) break;
+                unsigned long cur_pos = 0;
 
-			printf("position: %lu\n", chars[cur_char].position[cur_pos]);
+                do {
+                        if (cur_pos == chars[cur_char].pos_count) break;
 
-			cur_pos++;
-		}
-		while (1);
+                        printf("position: %lu\n", chars[cur_char].position[cur_pos]);
+
+                        cur_pos++;
+                }
+                while (1);
 
                 cur_char++;
         }
@@ -262,24 +260,23 @@ void print_wordpos(const struct WordPos* words)
 
                 printf("%lu\n", words[word_id].repeats);
 
-		unsigned long pos_id = 0;
+                unsigned long pos_id = 0;
 
-		do
-		{
-			if (pos_id == words[word_id].pos_count) break;
+                do {
+                        if (pos_id == words[word_id].pos_count) break;
 
-			printf("%lu\n", words[word_id].position[pos_id]);
+                        printf("%lu\n", words[word_id].position[pos_id]);
 
-			pos_id++;
-		}
-		while (1);
-                
+                        pos_id++;
+                }
+                while (1);
+
                 word_id++;
         }
         while (1);
 }
 
-//prints words with names
+// prints words with names
 
 void print_wordpos_names(const struct WordPos* words)
 {
@@ -294,142 +291,21 @@ void print_wordpos_names(const struct WordPos* words)
 
                 printf("repeats: %lu\n", words[word_id].repeats);
 
-		unsigned long pos_id = 0;
+                unsigned long pos_id = 0;
 
-		do
-		{
-			if (pos_id == words[word_id].pos_count) break;
+                do {
+                        if (pos_id == words[word_id].pos_count) break;
 
-			printf("position: %lu\n", words[word_id].position[pos_id]);
+                        printf("position: %lu\n", words[word_id].position[pos_id]);
 
-			pos_id++;
-		}
-		while (1);
+                        pos_id++;
+                }
+                while (1);
 
                 word_id++;
         }
         while (1);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /*
 [Verse 1]
