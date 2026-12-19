@@ -78,7 +78,7 @@ the library is written without any ai. 0 lines was vibecoded.
 	free_words(&words);
 ```
 ### count with positions 
-
+```c
     char* hi = "hiiidii\0";
 
 	struct CharPos* poschar = chars_pos(hi);
@@ -100,8 +100,6 @@ the library is written without any ai. 0 lines was vibecoded.
 	posword = NULL;
 
     //strings(words)
-
-```c
 ```
 ## lexing & parsing (don't know what is this language)
 ```c
