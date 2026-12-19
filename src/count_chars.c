@@ -91,8 +91,6 @@ struct CharPos* chars_pos(const char* input)
 
                         if (chars[char_id].ch == input[input_id])
                         {
-                                chars[char_id].repeats++;
-
                                 if (chars[char_id].pos_count % 2 == 0)
                                 {
                                         unsigned long* temp_pos = realloc(chars[char_id].position, sizeof(unsigned long) * chars[char_id].pos_count * 2);
@@ -114,7 +112,6 @@ struct CharPos* chars_pos(const char* input)
                 while (1);
 
                 chars[char_count].ch = input[input_id];
-                chars[char_count].repeats = 1;
                 chars[char_count].pos_count = 0;
 
                 chars[char_count].position = malloc(sizeof(unsigned long) * 2);

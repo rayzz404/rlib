@@ -8,7 +8,7 @@
 
 struct WordPos
 {
-        unsigned long repeats, *position, pos_count;
+        unsigned long* position, pos_count;
         char* string;
 };
 

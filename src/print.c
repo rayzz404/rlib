@@ -194,11 +194,7 @@ void print_chpos(const struct CharPos* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-                printf("%c", chars[cur_char].ch);
-
-                putchar(' ');
-
-                printf("%lu\n", chars[cur_char].repeats);
+                printf("%c\n", chars[cur_char].ch);
 
                 unsigned long cur_pos = 0;
 
@@ -225,11 +221,7 @@ void print_chpos_names(const struct CharPos* chars)
         do {
                 if (chars[cur_char].ch == '\0') break;
 
-                printf("char: %c", chars[cur_char].ch);
-
-                putchar(' ');
-
-                printf("repeats: %lu\n", chars[cur_char].repeats);
+                printf("char: %c\n", chars[cur_char].ch);
 
                 unsigned long cur_pos = 0;
 
@@ -254,11 +246,7 @@ void print_wordpos(const struct WordPos* words)
         do {
                 if (words[word_id].string == NULL) break;
 
-                printf("%s", words[word_id].string);
-
-                putchar(' ');
-
-                printf("%lu\n", words[word_id].repeats);
+                printf("%s\n", words[word_id].string);
 
                 unsigned long pos_id = 0;
 
@@ -285,11 +273,7 @@ void print_wordpos_names(const struct WordPos* words)
         do {
                 if (words[word_id].string == NULL) break;
 
-                printf("string: %s", words[word_id].string);
-
-                putchar(' ');
-
-                printf("repeats: %lu\n", words[word_id].repeats);
+                printf("string: %s\n", words[word_id].string);
 
                 unsigned long pos_id = 0;
 
@@ -306,75 +290,3 @@ void print_wordpos_names(const struct WordPos* words)
         }
         while (1);
 }
-
-/*
-[Verse 1]
-I'm winning, you're losing
-I'm falling, your agony
-Lower than lower, before
-Your forgotten memory
-
-[Pre-Chorus]
-My heaven, your hell
-I'm killing your fantasy
-More and more, you follow
-Your deepest reality
-
-[Chorus]
-You're trying to take me
-You're trying to make me
-This is the only
-Give me the only thing
-I'm tired of trying
-I'm tired of lying
-The only thing I understand is what I feel
-
-[Verse 2]
-Identity, fantasy
-Heresy, killing me
-Lower than lower, before
-This thing to feed
-You might also like
-She Knows
-J. Cole
-Ice + Alabaster
-9mice & Kai Angel
-ALL RED
-Playboi Carti
-[Pre-Chorus]
-Hypocrite, lunatic
-Fanatic, heretic
-More and more, you follow
-Your deepest reality
-
-[Chorus]
-You're trying to take me
-You're trying to make me
-This is the only
-Give me the only thing
-I'm tired of trying
-I'm tired of lying
-The only thing I understand is what I feel
-
-[Bridge]
-Hypocrite, lunatic, fanatic, heretic
-Hypocrite, lunatic, fanatic, heretic
-Hypocrite, lunatic, fanatic, heretic
-Hypocrite, lunatic, fanatic, heretic
-
-[Chorus]
-You're trying to take me
-You're trying to make me
-This is the only
-Give me the only thing
-I'm tired of trying
-I'm tired of lying
-The only thing I understand is what I feel
-You're trying to take me
-You're trying to make me
-This is the only
-Give me the only thing
-I'm tired of trying
-I'm tired of lying
-The only thing I understand is what I feel
-*/

@@ -67,7 +67,6 @@ struct Word* count_words(const char* input)
                                 if (word_id == words_count)
                                 {
                                         words[word_id].string = string;
-                                        words[word_id].repeats = 1;
 
                                         words_count++;
 
@@ -100,10 +99,7 @@ struct Word* count_words(const char* input)
                                 // string has been found. quit the outer loops
 
                                 if (words[word_id].string[cur_char] == string[cur_char])
-                                {
-                                        words[word_id].repeats++;
                                         goto skip_loop;
-                                }
 
                                 // or continue if it's not
 
@@ -194,7 +190,6 @@ struct WordPos* words_pos(const char* input)
                                 if (word_id == words_count)
                                 {
                                         words[word_id].string = string;
-                                        words[word_id].repeats = 1;
 
                                         words[word_id].position = malloc(sizeof(unsigned long) * 2);
 
@@ -236,8 +231,6 @@ struct WordPos* words_pos(const char* input)
 
                                 if (words[word_id].string[cur_char] == string[cur_char])
                                 {
-                                        words[word_id].repeats++;
-
                                         if (words[word_id].pos_count % 2 == 0)
                                         {
                                                 unsigned long* tmp_pos = realloc(words[word_id].position, sizeof(unsigned long) * words[word_id].pos_count * 2);
