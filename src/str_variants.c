@@ -8,7 +8,7 @@
 /*
  * this function prints all variants of string by given length and alphabet
  *
- * this needs to pass ready-made string as first input parameter like this
+ * this needs to pass ready-made string as first input parameter like this:
  * char* string = "aaa\0";
  * string_id = 0;
  * len = 3;
