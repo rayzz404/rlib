@@ -1219,6 +1219,8 @@ unsigned long string_ascii_null(const char* string)
 }
 
 //replace substring in string by id
+//
+//this will work only if both have same length
 
 void repl_string(char* string[], unsigned long repl_id, const char* replace)
 {

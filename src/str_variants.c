@@ -8,6 +8,8 @@
 /*
  * this function prints all variants of string by given length and alphabet
  *
+ * it uses memcpy to copy last string then gets the next characters recursive way
+ *
  * this needs to pass ready-made string as first input parameter like this:
  * char* string = "aaa\0";
  * string_id = 0;

@@ -57,16 +57,16 @@ struct Word* count_words(const char* input)
                 {
                         string[char_count] = '\0';
 
-                        unsigned long cur_word = 0;
+                        unsigned long word_id = 0;
 
                         do {
 
 				//quit the inner loop if there's no matching string
 
-                                if (cur_word == words_count)
+                                if (word_id == words_count)
                                 {
-                                        words[cur_word].string = string;
-                                        words[cur_word].repeats = 1;
+                                        words[word_id].string = string;
+                                        words[word_id].repeats = 1;
 
                                         words_count++;
 
@@ -89,7 +89,7 @@ struct Word* count_words(const char* input)
 				//compare the strings
 
                                 do {
-                                        if (words[cur_word].string[cur_char] == string[cur_char] && words[cur_word].string[cur_char] != '\0')
+                                        if (words[word_id].string[cur_char] == string[cur_char] && words[word_id].string[cur_char] != '\0')
                                                 cur_char++;
                                         else
                                                 break;
@@ -98,15 +98,15 @@ struct Word* count_words(const char* input)
 
 				//string has been found. quit the outer loops
 
-                                if (words[cur_word].string[cur_char] == string[cur_char])
+                                if (words[word_id].string[cur_char] == string[cur_char])
                                 {
-                                        words[cur_word].repeats++;
+                                        words[word_id].repeats++;
                                         goto skip_loop;
                                 }
 
 				//or continue if it's not
 
-                                cur_word++;
+                                word_id++;
                         }
                         while (1);
                 }
@@ -132,16 +132,15 @@ struct Word* count_words(const char* input)
 
 void free_words(struct Word* words[])
 {
-        unsigned long words_id = 0;
+        unsigned long word_id = 0;
 
         do {
-                if ((*words)[words_id].string == NULL) break;
+                if ((*words)[word_id].string == NULL) break;
 
-                free((*words)[words_id].string);
+                free((*words)[word_id].string);
+                (*words)[word_id].string = NULL;
 
-                (*words)[words_id].string = NULL;
-
-                words_id++;
+                word_id++;
         }
         while (1);
 

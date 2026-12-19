@@ -44,6 +44,8 @@ unsigned long count_bits(unsigned long num)
  * we check whether the current bit is 1 or 0 with an AND operator (this is just works so. bit logic.)
  *
  * then we right-shift the integer until it's 0 as we did in the previous function
+ *
+ * you need to reverse string at first to get the correct result
  */
 
 char* dec_to_bin(const unsigned long count, unsigned long num)
@@ -77,8 +79,6 @@ char* dec_to_bin(const unsigned long count, unsigned long num)
 }
 
 //this fills integer with zeros if it's not a multiple of 8
-//
-//you need to reverse string at first to get the correct result
 
 char* fill_bin(const char* string, unsigned long count)
 {

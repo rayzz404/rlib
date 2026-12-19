@@ -6,9 +6,6 @@
 
 the library is written without any ai. 0 lines was vibecoded.
 
-also you can watch the showcase on my yt channel
-<https://www.youtube.com/watch?v=xHFumVJIino>
-
 # examples
 
 ## binary manipulations
@@ -81,7 +78,7 @@ also you can watch the showcase on my yt channel
 	free_words(&words);
 ```
 ### count with positions 
-```c
+
     char* hi = "hiiidii\0";
 
 	struct CharPos* poschar = chars_pos(hi);
@@ -103,6 +100,8 @@ also you can watch the showcase on my yt channel
 	posword = NULL;
 
     //strings(words)
+
+```c
 ```
 ## lexing & parsing (don't know what is this language)
 ```c
@@ -153,6 +152,7 @@ also you can watch the showcase on my yt channel
 ```
 ### cut keyword
 ```c
+
 	char* no_string = cut_string(string1, "*\0");
 
 	//cut * from this

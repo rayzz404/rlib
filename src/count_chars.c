@@ -15,11 +15,7 @@ struct Char* count_chars(const char* input)
 
         struct Char* chars = malloc(sizeof(struct Char) * chars_size);
 
-        if (chars == NULL)
-        {
-                free(chars);
-                return NULL;
-        }
+        if (chars == NULL) return chars;
 
         unsigned long char_count = 0, input_id = 0;
 
@@ -34,7 +30,7 @@ struct Char* count_chars(const char* input)
                         if (chars[char_id].ch == input[input_id])
                         {
                                 chars[char_id].repeats++;
-                                goto end;
+                                goto inc_char;
                         }
 
                         char_id++;
@@ -57,7 +53,7 @@ struct Char* count_chars(const char* input)
                         chars = temp_chars;
                 }
 
-        end:
+        inc_char:
 
                 input_id++;
         }
