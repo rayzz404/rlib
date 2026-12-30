@@ -6,7 +6,7 @@
 
 the library is written without any ai. 0 lines was vibecoded.
 
-# examples
+# examples (from examples/full_examples.c)
 ```c
         //
         // several binary manipulations
