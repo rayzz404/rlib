@@ -93,7 +93,8 @@ struct CharPos* chars_pos(const char* input)
                         {
                                 if (chars[char_id].pos_count % 2 == 0)
                                 {
-                                        unsigned long* temp_pos = realloc(chars[char_id].position, sizeof(unsigned long) * chars[char_id].pos_count * 2);
+                                        unsigned long* temp_pos = 
+						realloc(chars[char_id].position, sizeof(unsigned long) * chars[char_id].pos_count * 2);
 
                                         if (temp_pos == NULL) goto inc_char_pos;
 

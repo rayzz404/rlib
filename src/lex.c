@@ -2,6 +2,7 @@
 
 #include "../include/token.h"
 #include "strings.c"
+#include "str_convert.c"
 #include <stdlib.h>
 
 /*
@@ -14,6 +15,12 @@
  *
  * works only with ascii for now
  */
+
+static inline void add_char(char* copy, const char input, unsigned long* id)
+{
+	*copy = input;
+	(*id) += 1;
+}
 
 struct Token* lex(const char* input, const unsigned long len)
 {
@@ -50,11 +57,9 @@ struct Token* lex(const char* input, const unsigned long len)
                                 unsigned long string_id = 0;
 
                                 do {
-                                        string[string_id] = input[input_id];
+					add_char(&string[string_id], input[input_id], &string_id);            
 
-                                        string_id++;
-
-                                        if (string_id == string_size)
+					if (string_id == string_size)
                                         {
                                                 string_size *= 2;
 
@@ -67,7 +72,8 @@ struct Token* lex(const char* input, const unsigned long len)
 
                                         input_id++;
 
-                                        if (input[input_id] < '0' || (input[input_id] > '9' && input[input_id] < 'A') || (input[input_id] > 'Z' && input[input_id] < 'a') || input[input_id] > 'z') break;
+                                        if (input[input_id] < '0' || (input[input_id] > '9' && input[input_id] < 'A') 
+					|| (input[input_id] > 'Z' && input[input_id] < 'a') || input[input_id] > 'z') break;
                                 }
                                 while (1);
 
@@ -93,12 +99,7 @@ struct Token* lex(const char* input, const unsigned long len)
                                 unsigned long string_id = 0;
 
                                 do {
-                                        // optimization tip for future: this entire string check could be replaced
-                                        // with something like goto but i don't do it cuz i don't know how properly
-
-                                        string[string_id] = input[input_id];
-
-                                        string_id++;
+					add_char(&string[string_id], input[input_id], &string_id);            
 
                                         if (string_id == string_size)
                                         {
@@ -116,8 +117,6 @@ struct Token* lex(const char* input, const unsigned long len)
                                         if (input[input_id] == '.')
                                         {
                                                 do {
-                                                        // this just repeats what we did before
-
                                                         string[string_id] = input[input_id];
 
                                                         string_id++;
@@ -191,10 +190,8 @@ struct Token* lex(const char* input, const unsigned long len)
 
                                         // some parts repeat here
 
-                                        string[string_id] = input[input_id];
-
-                                        string_id++;
-
+					add_char(&string[string_id], input[input_id], &string_id);
+					
                                         if (string_id == string_size)
                                         {
                                                 string_size *= 2;

@@ -3,7 +3,9 @@
 #include "../include/node.h"
 #include <stdlib.h>
 
-// it uses recursive descent to parse tokens
+// it uses recursive descent to parse tokens but 
+// without left associativity yet
+// 
 // you must do your own functions if you gonna make your own language
 
 struct Node *block(struct Token* tokens[]), *end(struct Token* tokens[]), *cmp(struct Token* tokens[]), *mov(struct Token* tokens[]), *eq(struct Token* tokens[]);
@@ -15,9 +17,7 @@ struct Node* parse(struct Token* tokens)
 {
         if (tokens == NULL) return NULL;
 
-        struct Token* tokens_copy = tokens;
-
-        struct Node* root = block(&tokens_copy);
+        struct Node* root = block(&tokens);
 
         return root;
 }
@@ -32,11 +32,7 @@ struct Node* block(struct Token* tokens[])
         case RBRACE: {
                 struct Node* node = malloc(sizeof(struct Node));
 
-                if (node == NULL)
-                {
-                        free(node);
-                        return left;
-                }
+                if (node == NULL) return left;
 
                 node->parent = **tokens;
 
@@ -64,10 +60,7 @@ struct Node* end(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -95,7 +88,6 @@ struct Node* param_list(struct Token* tokens[])
 
                 if (node == NULL)
                 {
-                        free(node);
                         return left;
                 }
 
@@ -124,10 +116,7 @@ struct Node* enumer(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -155,7 +144,6 @@ struct Node* mov(struct Token* tokens[])
 
                 if (node == NULL)
                 {
-                        free(node);
                         return left;
                 }
 
@@ -185,10 +173,7 @@ struct Node* eq(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -218,10 +203,7 @@ struct Node* less_greater(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -248,10 +230,7 @@ struct Node* cmp(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -278,10 +257,7 @@ struct Node* bit_or(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -338,10 +314,7 @@ struct Node* bit_and(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -399,11 +372,7 @@ struct Node* expr(struct Token* tokens[])
         case SUB: {
                 struct Node* node = malloc(sizeof(struct Node));
 
-                if (node == NULL)
-                {
-                        free(node);
-                        return left;
-                }
+                if (node == NULL) return left;
 
                 node->parent = **tokens;
 
@@ -431,11 +400,7 @@ struct Node* term(struct Token* tokens[])
         case PERCENT: {
                 struct Node* node = malloc(sizeof(struct Node));
 
-                if (node == NULL)
-                {
-                        free(node);
-                        return left;
-                }
+                if (node == NULL) return left;
 
                 node->parent = **tokens;
 
@@ -466,10 +431,7 @@ struct Node* unar_op(struct Token* tokens[])
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return left;
-                }
 
                 node->parent = **tokens;
 
@@ -494,13 +456,11 @@ struct Node* factor(struct Token* tokens[])
         case STR_LIT:
         case INT:
         case FLOAT: {
+
                 struct Node* node = malloc(sizeof(struct Node));
 
                 if (node == NULL)
-                {
-                        free(node);
                         return NULL;
-                }
 
                 node->parent = **tokens;
 

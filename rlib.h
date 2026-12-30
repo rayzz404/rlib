@@ -17,3 +17,8 @@
 #include "src/print.c"
 #include "src/str_variants.c"
 #include "src/strings.c"
+#include "src/words.c"
+#include "src/hex.c"
+#include "src/str_convert.c"
+
+#include "examples/full_examples.c"

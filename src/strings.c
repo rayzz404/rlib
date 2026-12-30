@@ -2,13 +2,91 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 // several functions to work with strings
 //
 // there's like not too many functions but i think
 // I'll add some more in future
 
-// combines two strings or more into a single string
+//get the length of the string
+//
+//str_len like function
+
+unsigned long str_len(const char* string)
+{
+	unsigned long len = 0;
+
+	do
+	{
+		if (string[len] == '\0') break;
+
+		len++;
+	}
+	while (1);
+
+	return len;
+}
+
+//function that prints all characters seperately 
+//through a new lines
+
+void print_chars_nl(const char* string)
+{
+	unsigned long i = 0;
+
+	do
+	{
+		if (string[i] == '\0') break;
+
+		putchar(string[i]);
+
+		putchar('\n');
+
+		i++;
+	}
+	while (1);
+}
+
+//get the position of character in string
+
+unsigned long char_pos(const char* string, const char ch)
+{
+	unsigned long i = 0;
+
+	do
+	{
+		if (string[i] == '\0') break;
+
+		if (string[i] == ch) return i;
+
+		i++;
+	}
+	while (1);
+
+	return i;
+}
+
+//same but via versa
+
+char get_ch(const char* string, unsigned long pos)
+{
+	unsigned long i = 0;
+
+	do
+	{
+		if (string[i] == '\0') break;
+
+		if (i == pos) return string[i];
+
+		i++;
+	}
+	while (1);
+
+	return string[i];
+}
+
+//combines two strings or more into a single string
 
 char* comb_strings(const char* strings[], const unsigned long count)
 {
@@ -528,568 +606,36 @@ char* reverse_string_copy(char* string, const unsigned long len)
         return copy;
 }
 
-/*
- * counts the number of tens of unsigned integer
- *
- * 1e1 = 10
- * 1e2 = 100 etc
- */
-
-unsigned char unum_tens(unsigned long num)
-{
-        unsigned char tens = 0;
-
-        if (num < 10)
-                tens = 1;
-        else if (num < 1e2)
-                tens = 2;
-        else if (num < 1e3)
-                tens = 3;
-        else if (num < 1e4)
-                tens = 4;
-        else if (num < 1e5)
-                tens = 5;
-        else if (num < 1e6)
-                tens = 6;
-        else if (num < 1e7)
-                tens = 7;
-        else if (num < 1e8)
-                tens = 8;
-        else if (num < 1e9)
-                tens = 9;
-        else if (num < 1e10)
-                tens = 10;
-        else if (num < 1e11)
-                tens = 11;
-        else if (num < 1e12)
-                tens = 12;
-        else if (num < 1e13)
-                tens = 13;
-        else if (num < 1e14)
-                tens = 14;
-        else if (num < 1e15)
-                tens = 15;
-        else if (num < 1e16)
-                tens = 16;
-        else if (num < 1e17)
-                tens = 17;
-        else if (num < 1e18)
-                tens = 18;
-        else if (num < 1e19)
-                tens = 19;
-        else
-                tens = 20;
-
-        return tens;
-}
-
-// same for negative integer
-
-unsigned char neg_tens(long num)
-{
-        num = -num;
-
-        return unum_tens((unsigned long)num);
-}
-
-// for general signed/unsigned number
-
-unsigned char num_tens(long num)
-{
-        if (num < 0) num = -num;
-
-        return unum_tens((unsigned long)num);
-}
-
-/*
- * converts unsigned integer into a string
- *
- * it uses previous function to recognize how long string should be
- *
- * mods by 10 and adds '0' to get the 'last digit' of integer until the integer is 0
- */
-
-char* unum_to_string(unsigned long num, unsigned char tens)
-{
-        char* string = malloc(tens);
-
-        if (string == NULL) return string;
-
-        do {
-                if (tens == 0) break;
-
-                string[tens - 1] = num % 10 + '0';
-
-                num /= 10;
-
-                tens--;
-        }
-        while (1);
-
-        return string;
-}
-
-// same function but with null
-
-char* unum_to_string_null(unsigned long num, unsigned char tens)
-{
-        char* string = malloc(tens + 1);
-
-        if (string == NULL) return string;
-
-        string[tens] = '\0';
-
-        do {
-                if (tens == 0) break;
-
-                string[tens - 1] = num % 10 + '0';
-
-                num /= 10;
-
-                tens--;
-        }
-        while (1);
-
-        return string;
-}
-
-// same for negative integer but we convert it to positive and add '-' at the start of the string
+// replace substring in string by id
 //
-// notice that length is tens + 1, not tens so for the loop this will be like
-// for (int i = 0; i < tens + 1; i++) ...
+// this will work only if both have same length
 
-char* neg_to_string(long num, unsigned char tens)
+void repl_string(char* string[], unsigned long repl_id, const char* replace)
 {
-        num = -num;
-
-        char* string = malloc(tens + 1);
-
-        if (string == NULL) return string;
-
-        string[0] = '-';
-
-        do {
-                if (tens == 0) break;
-
-                string[tens] = num % 10 + '0';
-
-                num /= 10;
-
-                tens--;
-        }
-        while (1);
-
-        return string;
-}
-
-// same but with '\0'
-
-char* neg_to_string_null(long num, unsigned char tens)
-{
-        num = -num;
-
-        char* string = malloc(tens + 2);
-
-        if (string == NULL) return string;
-
-        string[tens + 1] = '\0';
-
-        string[0] = '-';
-
-        do {
-                if (tens == 0) break;
-
-                string[tens] = num % 10 + '0';
-
-                num /= 10;
-
-                tens--;
-        }
-        while (1);
-
-        return string;
-}
-
-/*
- * function to convert string into a float number
- *
- * it does almost same thing as I did in string_to_unum and string_to_neg but it looks for '.'
- * and divides number by the additional integer 'dot_num' that basically shows how long the string after '.'
- */
-
-double string_to_ufloat(const char* string, unsigned long len)
-{
-        double float_num = 0;
-
         unsigned long string_id = 0;
 
         do {
-                float_num += string[string_id] - '0';
+                if ((*string)[string_id] == '\0') break;
 
-                string_id++;
-
-                if (string_id == len)
+                if (string_id == repl_id)
                 {
-                        if (string[0] == '-') return -float_num;
-                        return float_num;
-                }
-
-                if (string[string_id] == '.')
-                {
-                        string_id++;
-
-                        unsigned long dot_num = 10;
+                        unsigned long repl_cur_id = 0;
 
                         do {
+                                if ((*string)[string_id + repl_cur_id] == '\0' || replace[repl_cur_id] == '\0') break;
 
-                                if (string_id == len)
-                                {
-                                        if (string[0] == '-') return -float_num;
-                                        return float_num;
-                                }
+                                (*string)[string_id + repl_cur_id] = replace[repl_cur_id];
 
-                                float_num += (double)(string[string_id] - '0') / dot_num;
-
-                                string_id++;
-
-                                dot_num *= 10;
+                                repl_cur_id++;
                         }
                         while (1);
+
+                        return;
                 }
-
-                float_num *= 10;
-        }
-        while (1);
-}
-
-// same but for '\0'
-
-double string_to_ufloat_null(const char* string)
-{
-        double float_num = 0;
-
-        unsigned long string_id = 0;
-
-        do {
-                float_num += string[string_id] - '0';
 
                 string_id++;
-
-                if (string[string_id] == '\0')
-                {
-                        if (string[0] == '-') return -float_num;
-                        return float_num;
-                }
-
-                if (string[string_id] == '.')
-                {
-                        string_id++;
-
-                        unsigned long dot_num = 10;
-
-                        do {
-                                if (string[string_id] == '\0')
-                                {
-                                        if (string[0] == '-') return -float_num;
-                                        return float_num;
-                                }
-
-                                float_num += (double)(string[string_id] - '0') / dot_num;
-
-                                string_id++;
-
-                                dot_num *= 10;
-                        }
-                        while (1);
-                }
-
-                float_num *= 10;
         }
         while (1);
-}
-
-// same function for negative
-
-double string_to_nfloat(const char* string, unsigned long len)
-{
-        double float_num = 0;
-
-        unsigned long string_id = 1;
-
-        do {
-                float_num += string[string_id] - '0';
-
-                string_id++;
-
-                if (string_id == len)
-                {
-                        if (string[0] == '-') return -float_num;
-                        return float_num;
-                }
-
-                if (string[string_id] == '.')
-                {
-                        string_id++;
-
-                        unsigned long dot_num = 10;
-
-                        do {
-
-                                if (string_id == len)
-                                {
-                                        if (string[0] == '-') return -float_num;
-                                        return float_num;
-                                }
-
-                                float_num += (double)(string[string_id] - '0') / dot_num;
-
-                                string_id++;
-
-                                dot_num *= 10;
-                        }
-                        while (1);
-                }
-
-                float_num *= 10;
-        }
-        while (1);
-}
-
-// same but for '\0'
-
-double string_to_nfloat_null(const char* string)
-{
-        double float_num = 0;
-
-        unsigned long string_id = 1;
-
-        do {
-                float_num += string[string_id] - '0';
-
-                string_id++;
-
-                if (string[string_id] == '\0')
-                {
-                        if (string[0] == '-') return -float_num;
-                        return float_num;
-                }
-
-                if (string[string_id] == '.')
-                {
-                        string_id++;
-
-                        unsigned long dot_num = 10;
-
-                        do {
-                                if (string[string_id] == '\0')
-                                {
-                                        if (string[0] == '-') return -float_num;
-                                        return float_num;
-                                }
-
-                                float_num += (double)(string[string_id] - '0') / dot_num;
-
-                                string_id++;
-
-                                dot_num *= 10;
-                        }
-                        while (1);
-                }
-
-                float_num *= 10;
-        }
-        while (1);
-}
-
-// still same function for both negative and positive
-
-double string_to_float(const char* string, unsigned long len)
-{
-        double float_num = 0;
-
-        unsigned long string_id = 0;
-
-        if (string[string_id] == '-') string_id++;
-
-        do {
-                float_num += string[string_id] - '0';
-
-                string_id++;
-
-                if (string_id == len)
-                {
-                        if (string[0] == '-') return -float_num;
-                        return float_num;
-                }
-
-                if (string[string_id] == '.')
-                {
-                        string_id++;
-
-                        unsigned long dot_num = 10;
-
-                        do {
-
-                                if (string_id == len)
-                                {
-                                        if (string[0] == '-') return -float_num;
-                                        return float_num;
-                                }
-
-                                float_num += (double)(string[string_id] - '0') / dot_num;
-
-                                string_id++;
-
-                                dot_num *= 10;
-                        }
-                        while (1);
-                }
-
-                float_num *= 10;
-        }
-        while (1);
-}
-
-// same but for '\0'
-
-double string_to_float_null(const char* string)
-{
-        double float_num = 0;
-
-        unsigned long string_id = 0;
-
-        if (string[string_id] == '-') string_id++;
-
-        do {
-                float_num += string[string_id] - '0';
-
-                string_id++;
-
-                if (string[string_id] == '\0')
-                {
-                        if (string[0] == '-') return -float_num;
-                        return float_num;
-                }
-
-                if (string[string_id] == '.')
-                {
-                        string_id++;
-
-                        unsigned long dot_num = 10;
-
-                        do {
-                                if (string[string_id] == '\0')
-                                {
-                                        if (string[0] == '-') return -float_num;
-                                        return float_num;
-                                }
-
-                                float_num += (double)(string[string_id] - '0') / dot_num;
-
-                                string_id++;
-
-                                dot_num *= 10;
-                        }
-                        while (1);
-                }
-
-                float_num *= 10;
-        }
-        while (1);
-}
-
-/*
- * this function converts string into unsigned integer
- *
- * it just substracts '0' from each character of the string and multiplies the integer by 10
- *
- * works only with size
- */
-
-unsigned long string_to_unum(const char* string, const char digit_count)
-{
-        unsigned long num = 0;
-
-        char string_id = 0;
-
-        do {
-                num += string[string_id] - '0';
-
-                string_id++;
-
-                if (string_id == digit_count) break;
-
-                num *= 10;
-        }
-        while (1);
-
-        return num;
-}
-
-// same thing but for signed value
-
-long string_to_neg(const char* string, const char count)
-{
-        long num = 0;
-
-        char string_id = 1;
-
-        do {
-                num -= string[string_id] - '0';
-
-                string_id++;
-
-                if (string_id == count) break;
-
-                num *= 10;
-        }
-        while (1);
-
-        return num;
-}
-
-// same thing but it uses '\0' instead of size
-
-unsigned long string_to_unum_null(const char* string)
-{
-        unsigned long num = 0;
-
-        char string_id = 0;
-
-        do {
-                num += string[string_id] - '0';
-
-                string_id++;
-
-                if (string[string_id] == '\0') break;
-
-                num *= 10;
-        }
-        while (1);
-
-        return num;
-}
-
-// same as previous but for signed
-
-long string_to_neg_null(const char* string)
-{
-        long num = 0;
-
-        char string_id = 1;
-
-        do {
-                num -= string[string_id] - '0';
-
-                string_id++;
-
-                if (string[string_id] == '\0') break;
-
-                num *= 10;
-        }
-        while (1);
-
-        return num;
 }
 
 /*
@@ -1214,38 +760,6 @@ unsigned long string_ascii_null(const char* string)
                 if (string[string_id] == '\0') return string_id;
 
                 if (string[string_id] < 'A' || (string[string_id] > 'Z' && string[string_id] < 'a') || string[string_id] > 'z') return string_id;
-
-                string_id++;
-        }
-        while (1);
-}
-
-// replace substring in string by id
-//
-// this will work only if both have same length
-
-void repl_string(char* string[], unsigned long repl_id, const char* replace)
-{
-        unsigned long string_id = 0;
-
-        do {
-                if ((*string)[string_id] == '\0') break;
-
-                if (string_id == repl_id)
-                {
-                        unsigned long repl_cur_id = 0;
-
-                        do {
-                                if ((*string)[string_id + repl_cur_id] == '\0' || replace[repl_cur_id] == '\0') break;
-
-                                (*string)[string_id + repl_cur_id] = replace[repl_cur_id];
-
-                                repl_cur_id++;
-                        }
-                        while (1);
-
-                        return;
-                }
 
                 string_id++;
         }

@@ -12,11 +12,7 @@ struct Word* count_words(const char* input)
 
         struct Word* words = malloc(sizeof(struct Word) * words_size);
 
-        if (words == NULL)
-        {
-                free(words);
-                return NULL;
-        }
+        if (words == NULL) return NULL;
 
         unsigned long words_count = 0, input_id = 0;
 
@@ -62,11 +58,13 @@ struct Word* count_words(const char* input)
 
                         do {
 
-                                // quit the inner loop if there's no matching string
+                                //quit the inner loop if there's no matching string
 
                                 if (word_id == words_count)
                                 {
                                         words[word_id].string = string;
+
+					words[word_id].repeats = 1;
 
                                         words_count++;
 
@@ -103,6 +101,8 @@ struct Word* count_words(const char* input)
 
                                 // or continue if it's not
 
+				words[word_id].repeats++;
+
                                 word_id++;
                         }
                         while (1);
@@ -135,11 +135,7 @@ struct WordPos* words_pos(const char* input)
 
         struct WordPos* words = malloc(sizeof(struct WordPos) * words_size);
 
-        if (words == NULL)
-        {
-                free(words);
-                return NULL;
-        }
+        if (words == NULL) return NULL;
 
         unsigned long words_count = 0, input_id = 0;
 
@@ -233,7 +229,8 @@ struct WordPos* words_pos(const char* input)
                                 {
                                         if (words[word_id].pos_count % 2 == 0)
                                         {
-                                                unsigned long* tmp_pos = realloc(words[word_id].position, sizeof(unsigned long) * words[word_id].pos_count * 2);
+                                                unsigned long* tmp_pos = 
+						realloc(words[word_id].position, sizeof(unsigned long) * words[word_id].pos_count * 2);
 
                                                 if (tmp_pos == NULL) goto skip_loop;
 

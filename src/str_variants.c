@@ -1,7 +1,6 @@
 #pragma once
 
-#include <stdlib.h>
-#include <string.h>
+#include "strings.c"
 
 /*
  * this function prints all variants of string by given length and alphabet
@@ -24,7 +23,7 @@ void print_str_variants(const char* main_string, unsigned long string_id, unsign
 
         if (string == NULL) return;
 
-        string = memcpy(string, main_string, len);
+        string = mem_cpy(string, main_string, len);
 
         char ch = start_char;
 
